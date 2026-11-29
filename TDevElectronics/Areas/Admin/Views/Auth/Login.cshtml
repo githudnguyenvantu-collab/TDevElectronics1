@@ -1,0 +1,18 @@
+@model TDevElectronics.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Admin sign in";
+    ViewBag.Page = "admin-login";
+    Layout = "_Layout";
+
+    string Bad(string f) => ViewData.ModelState.TryGetValue(f, out var s) && s.Errors.Count > 0 ? "bad" : "";
+    string Err(string f) => ViewData.ModelState.TryGetValue(f, out var s) && s.Errors.Count > 0 ? s.Errors[0].ErrorMessage : "";
+    var summary = ViewData.ModelState.TryGetValue("", out var sm) ? string.Join(" ", sm.Errors.Select(x => x.ErrorMessage)) : "";
+    var m = Model ?? new TDevElectronics.Models.ViewModels.LoginViewModel();
+}
+
+<section class="pg" id="admin-login"><div class="wrap au"><div class="dkp adm"><span class="pill w">ADMIN CONSOLE</span><h1>Run TDev from one place.</h1><p>Catalog, orders, quotes and customers in a single workspace.</p><svg class="i bigi"><use href="#i-shield"/></svg><ul class="cl w"><li><svg class="i"><use href="#i-check"/></svg>Products, categories and pricing</li><li><svg class="i"><use href="#i-check"/></svg>Orders and quote requests</li><li><svg class="i"><use href="#i-check"/></svg>Users, roles and permissions</li></ul><small>Authorized staff only.</small></div><div class="af auth-form" data-portal="admin"><nav class="rs" aria-label="Choose account type"><a asp-area="" asp-controller="Account" asp-action="Login" class=""><svg class="i"><use href="#i-user"/></svg><span><b>Customer</b><small>Shop &amp; request quotes</small></span></a><a asp-area="Admin" asp-controller="Auth" asp-action="Login" class="adm on"><svg class="i"><use href="#i-shield"/></svg><span><b>Admin</b><small>Manage the store</small></span></a></nav><div class="mt"><a asp-area="Admin" asp-controller="Auth" asp-action="Login" class="on">Sign in</a><a asp-area="Admin" asp-controller="Auth" asp-action="Register" class="">Create admin account</a></div><h1>Admin sign in</h1><p class="m">Sign in to manage the TDev store.</p>
+<form asp-area="Admin" asp-controller="Auth" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post" novalidate>
+@Html.AntiForgeryToken()
+<label class="fld @Bad("Email")"><small>Username or email</small><input data-f="email" type="text" name="Email" autocomplete="username" value="@m.Email"><span class="fe">@Err("Email")</span></label><label class="fld @Bad("Password")"><small>Password</small><span class="pwr"><input data-f="pw" type="password" name="Password" autocomplete="current-password" value=""><button type="button" class="eye" data-eye aria-label="Show password">Show</button></span><span class="fe">@Err("Password")</span></label><p class="er fm" hidden="@(summary.Length == 0 ? "hidden" : null)" role="alert">@summary</p><button class="bt wd" type="submit">Sign in to console <svg class="i"><use href="#i-arrow"/></svg></button>
+</form>
+</div></div></section>

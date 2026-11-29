@@ -1,0 +1,7 @@
+@model AdminProductFormViewModel
+@{
+    ViewData["Title"] = "Add product";
+    ViewBag.Page = "adm-prod";
+}
+<div class="ab"><h1>Add a product</h1><p class="m">A new product appears in the store right away when its status is Active.</p><partial name="_ProductForm" model="Model" /></div>
+@section Scripts { <script src="~/js/admin-catalog.js" asp-append-version="true"></script> }

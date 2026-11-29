@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Page Not Found";
+    ViewBag.Page = "notfound";
+}
+
+<section class="pg" id="notfound">
+    <p class="cr m"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;/&nbsp; Page not found</p>
+    <h1>We can’t find that page.</h1>
+    <p class="m">The link may be old or mistyped. Try one of these instead.</p>
+    <a class="bt" asp-controller="Home" asp-action="Index">Back to home</a>
+    <a class="bo" asp-controller="Shop" asp-action="Index">Browse products</a>
+</section>

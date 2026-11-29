@@ -1,0 +1,12 @@
+@model CategoryViewModel
+@using TDevElectronics.Helpers
+@{
+    var cat = Model.Category;
+    ViewData["Title"] = cat.Name;
+    ViewBag.Page = "cat-" + cat.Slug;
+}
+
+@* Giống template: section rỗng, app.js (catInit) dựng toàn bộ giao diện danh mục theo id "cat-<slug>" *@
+<section class="pg cat" id="cat-@cat.Slug"></section>
+
+@await Component.InvokeAsync("ProductSource")

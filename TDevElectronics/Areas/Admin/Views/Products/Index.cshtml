@@ -1,0 +1,40 @@
+@using TDevElectronics.Services
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Products";
+    ViewBag.Page = "adm-prod";
+    var n = Model.Products.Total;
+}
+@* Giống template (a-prod.html): tiêu đề + phụ đề có số đếm, thanh công cụ, bảng 7 cột, "Showing N products".
+   Thêm/Sửa/Xóa mở hộp thoại .mdl giống template (admin-crud.js lấy form từ Create/Edit). Lọc, tìm kiếm chạy ngay trong trang. *@
+<div class="ab" data-crud="prod">
+    <h1>Great tech starts with a great catalog.</h1>
+    <p class="m">@Model.Counts["all"] products · @Model.Categories.Count categories · Manage your catalog, prices and images.</p>
+
+    <div class="tl">
+        <div class="sf"><svg class="i"><use href="#i-search" /></svg><input placeholder="Search product name or SKU" /></div>
+        <div class="sel" data-sel="1"><span data-sl>All statuses</span> <svg class="i"><use href="#i-down" /></svg></div>
+        <span class="gap"></span>
+        <a class="bo" data-adm-exp="pdf">Export PDF <svg class="i"><use href="#i-dl" /></svg></a>
+        <a class="bo" data-adm-exp="xlsx">Export Excel <svg class="i"><use href="#i-dl" /></svg></a>
+        <a class="bt" data-adm-new="@Url.Action("Create")">Add Product <svg class="i"><use href="#i-plus" /></svg></a>
+    </div>
+
+    <div class="tw"><table>
+        <tr><th>Product</th><th>SKU</th><th>Category</th><th>Retail price</th><th>Stock</th><th>Status</th><th>Action</th></tr>
+        @foreach (var p in Model.Products.Items)
+        {
+            var low = p.Stock < INotificationService.LowStockBelow;
+            <tr data-id="@p.Id" data-k="@p.Key" data-st="@(p.IsActive ? "Active" : "Hidden")" data-edit="@Url.Action("Edit", new { id = p.Id })" data-del="@Url.Action("Delete", new { id = p.Id })" data-name="@p.Name" data-brand="@p.Sku">
+                <td><span class="ph pth @(p.Key)@(p.ImageUrl != null ? " has-img" : "")" style="@(p.ImageUrl != null ? $"background-image:url('{p.ImageUrl}')" : null)"></span><b>@p.Name</b></td>
+                <td>@p.Sku</td>
+                <td>@p.Category</td>
+                <td>@(p.Currency == "VND" ? Fmt.Vnd(p.Price) : Fmt.Money(p.Price))</td>
+                <td>@(p.Stock)@if (low) { <text> </text><span class="tg a">Low</span> }</td>
+                <td><span class="tg@(p.IsActive ? "" : " n")">@(p.IsActive ? "Active" : "Hidden")</span></td>
+                <td class="act">Edit<span class="rm">Delete</span></td>
+            </tr>
+        }
+    </table></div>
+    <div class="pgn"><span class="m">Showing @n products</span><div style="display:none"></div></div>
+</div>

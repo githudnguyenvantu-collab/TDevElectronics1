@@ -1,0 +1,24 @@
+@using TDevElectronics.Models.Enums
+@model Order
+@{
+    var statuses = new[] { "Pending", "Processing", "Shipped", "Delivered", "Cancelled" };
+    var closed = Model.Status is OrderStatus.Delivered or OrderStatus.Cancelled;
+}
+@* Nội dung hộp thoại đơn hàng, markup giống template (modal "Order TD-xxxx"). *@
+<div class="hx"><h2>Order @Model.Code</h2><button class="x2" data-mc aria-label="Close">✕</button></div>
+<p class="m">@Model.CustomerName@(string.IsNullOrEmpty(Model.Company) ? "" : " · " + Model.Company) · @Fmt.Date(Model.CreatedAt)</p><hr>
+<div class="tw"><table>
+    <tr><th>Product</th><th>Quantity</th><th>Line total</th></tr>
+    @foreach (var i in Model.Items) { <tr><td><b>@i.ProductName</b></td><td>@i.Quantity</td><td>@Fmt.Money(i.LineTotal)</td></tr> }
+</table></div>
+<p><b>Order total: @Fmt.Money(Model.Total)</b></p>
+<label class="fld"><small>Order status</small><select id="of-s" data-adm-status>
+    @foreach (var s in statuses) { <option selected="@(Model.Status.ToString() == s)">@s</option> }
+</select></label>
+<p class="er" hidden></p>
+<div class="mf">
+    <button class="bt" type="button" data-adm-save="@Url.Action("UpdateStatus", new { id = Model.Code })">Update status</button>
+    <button class="bo" type="button" data-mc>Close</button>
+    @if (!closed) { <button class="bo rd" type="button" data-adm-cx="@Model.Code">Cancel order</button> }
+    <button class="bo rd" type="button" data-adm-del="@Model.Code">Delete</button>
+</div>

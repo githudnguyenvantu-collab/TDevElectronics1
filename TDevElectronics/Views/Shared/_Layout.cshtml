@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>@ViewData["Title"] · TDev Electronics Demo</title>
+    <meta name="description" content="TDev – retail and business electronics store demo">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/svg+xml" href="~/assets/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Theme init chạy ngay tại head để không chớp sáng/tối khi tải lại trang -->
+    <script src="~/js/theme-init.js" asp-append-version="true"></script>
+    <partial name="_SessionBridge" />
+    @await Component.InvokeAsync("SiteBridge")
+    
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/auth-portal.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/info-pages.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/page-fx.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/page-edit.css" asp-append-version="true">
+    @await Html.PartialAsync("_Chatbot", "head")
+    
+    <!-- mobile.css BẮT BUỘC nằm cuối cùng trong thẻ head -->
+    <link rel="stylesheet" href="~/css/mobile.css" asp-append-version="true">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body data-page="@ViewBag.Page" data-title="@ViewData["Title"]">
+    <partial name="_Icons" />
+
+    <div class="rbar" id="rbar">
+        <span class="rb a"><svg class="i"><use href="#i-shield" /></svg>Admin</span>
+        <span id="rbt">You are viewing the storefront as an administrator. Cart, checkout and quotes are disabled for admin accounts.</span>
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">← Back to Admin console</a>
+    </div>
+
+    <!-- Cụm Header -->
+    @await Html.PartialAsync("_Header")
+
+    <!-- Nội dung chính (thay thế cho thẻ <main>) -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Cụm Footer & Toast -->
+    @await Html.PartialAsync("_Footer")
+    @await Html.PartialAsync("_Toast")
+
+    <!-- ================= CHUỖI SCRIPT NỀN TẢNG ================= -->
+    <script>
+        window.TDEV_ME = {
+            name: "Khách thử nghiệm",
+            email: "guest@tdevelectronics.local",
+            role: "Guest"
+        };
+    </script>
+    @inject TDevElectronics.Services.IPageContentService PageContent
+    @{
+        // Nội dung chỉnh sửa của trang (Settings -> Edit pages); chế độ sửa chỉ bật khi server xác nhận người xem là Admin
+        var peKey = ViewBag.Page as string;
+        var peData = peKey != null && PageContent.IsKnown(peKey) ? await PageContent.GetJsonAsync(peKey) : null;
+        var peBlob = System.Text.Json.JsonSerializer.Serialize(new { admin = User.IsInRole("Admin"), key = peKey, data = peData == null ? (object?)null : System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(peData) });
+    }
+    <script>window.TDEV_PE = @Html.Raw(peBlob); window.TDEV_PE.csrf = window.TDEV_CSRF;</script>
+    <script src="~/js/page-edit.js" asp-append-version="true"></script>
+    <script src="~/js/vendor/qrcode.js" asp-append-version="true"></script>
+    <script src="~/js/sha256.js" asp-append-version="true"></script>
+    <script src="~/js/components.js" asp-append-version="true"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    <script src="~/js/avatar.js" asp-append-version="true"></script>
+    @await Html.PartialAsync("_Chatbot", "body")
+    <script src="~/js/page-fx.js" asp-append-version="true"></script>
+
+    <!-- Script riêng của từng trang (Index nạp hero.js, About nạp info-pages.js...) -->
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- Script tự chẩn đoán lỗi khi URL có ?debug=1 -->
+    <script src="~/js/debug.js" asp-append-version="true"></script>
+
+    <!-- i18n nạp sau các script chức năng -->
+    <script src="~/js/i18n.js" asp-append-version="true"></script>
+
+    <!-- mobile.js nạp sau cùng nhất -->
+    <script src="~/js/mobile.js" asp-append-version="true"></script>
+</body>
+</html>

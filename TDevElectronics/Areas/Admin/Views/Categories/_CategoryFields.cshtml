@@ -1,0 +1,30 @@
+@model CategoryFormViewModel
+@* Dùng chung cho Create và Edit; markup .fld / .g2s / .cimgp của template (modal "Add category"). Hai ảnh riêng: thẻ ở trang chủ và banner đầu trang danh mục. *@
+<form class="form tpl" method="post" enctype="multipart/form-data" asp-action="@(Model.IsEdit ? "Edit" : "Create")" asp-route-id="@(Model.IsEdit ? Model.Id : null)">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="er">@foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).Distinct()) { <div>@e</div> }</div>
+    }
+    <div class="cd">
+        <label class="fld"><small>Category name *</small><input asp-for="Name" type="text" maxlength="80" data-adm-slugsrc /></label>
+        <label class="fld"><small>URL slug *</small>
+            @if (Model.SlugLocked) { <input asp-for="Slug" type="text" readonly /> }
+            else { <input asp-for="Slug" type="text" maxlength="80" placeholder="e.g. gaming" data-adm-slug /> }</label>
+        <div class="g2s">
+            <label class="fld"><small>Display order</small><input asp-for="DisplayOrder" type="number" min="1" max="99" /></label>
+            <label class="fld"><small>Status</small><select name="IsActive"><option value="true" selected="@Model.IsActive">Active</option><option value="false" selected="@(!Model.IsActive)">Hidden</option></select></label>
+        </div>
+        <div class="fld"><small>Home tile image (card on the home page)</small>
+            <div class="cimgp @(Model.ImageUrl != null ? "on" : "")" style="@(Model.ImageUrl != null ? $"background-image:url('{Model.ImageUrl}')" : null)"></div>
+            <div class="cimga"><input type="file" name="ImageFile" accept="image/png,image/jpeg,image/webp" />
+                @if (Model.ImageUrl != null) { <label><input type="checkbox" name="RemoveImage" value="true" /> Remove image</label> }</div>
+            <small class="m">JPG, PNG or WebP. It is resized automatically. Leave it empty to keep the default look.</small></div>
+        <div class="fld"><small>Category page banner image (panel at the top of the category page)</small>
+            <div class="cimgp @(Model.BannerUrl != null ? "on" : "")" style="@(Model.BannerUrl != null ? $"background-image:url('{Model.BannerUrl}')" : null)"></div>
+            <div class="cimga"><input type="file" name="BannerFile" accept="image/png,image/jpeg,image/webp" />
+                @if (Model.BannerUrl != null) { <label><input type="checkbox" name="RemoveBanner" value="true" /> Remove image</label> }</div>
+            <small class="m">Separate from the home tile. Leave it empty to show the default product photo.</small></div>
+        <p class="m"><small>@(Model.SlugLocked ? "Built-in categories keep their name and URL. Hidden categories disappear from the category menu and from the product form." : "New categories can be assigned to products. A storefront page is not created automatically for a new category.")</small></p>
+    </div>
+    <div class="acts"><button class="bt" type="submit">@(Model.IsEdit ? "Save category" : "Add category")</button><a class="bo" asp-action="Index">Cancel</a></div>
+</form>

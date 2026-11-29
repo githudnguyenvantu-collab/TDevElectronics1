@@ -1,0 +1,57 @@
+@using TDevElectronics.Models.Entities
+@using TDevElectronics.Models.Enums
+@model Quote
+@{
+    ViewData["Title"] = "Quote " + Model.Code;
+    ViewBag.Page = "a-quo";
+    var sub = Model.Items.Sum(i => i.LineTotal);
+    var tax = Math.Round(sub * 0.10m, 2);
+    string R(string label, string? v) => string.IsNullOrWhiteSpace(v) ? "" : $"<dt>{System.Net.WebUtility.HtmlEncode(label)}</dt><dd>{System.Net.WebUtility.HtmlEncode(v)}</dd>";
+}
+@section Styles { <link rel="stylesheet" href="~/css/admin-orders.css" asp-append-version="true" /> }
+
+@* Cùng nội dung với cửa sổ "Quote Q-xxxx" của template (liên hệ, sản phẩm, chi tiết dự án), nhưng là một trang để mở trực tiếp bằng đường dẫn. *@
+<div class="ab">
+    <h1 class="ord-code">Quote @Model.Code <span class="tg @Model.Status.TagClass()">@Model.Status.DisplayName()</span></h1>
+    <p class="m">@Model.Company · @Model.ProjectName · @Fmt.DateTime(Model.CreatedAt)</p>
+
+    <div class="row2">
+        <div class="box">
+            <h3>Customer contact</h3>
+            <dl class="ord-info">
+                @Html.Raw(R("Contact", Model.ContactName))@Html.Raw(R("Email", Model.Email))@Html.Raw(R("Phone", Model.Phone))@Html.Raw(R("Tax ID", Model.TaxId))@Html.Raw(R("Submitted on", Fmt.Date(Model.CreatedAt)))
+            </dl>
+        </div>
+        <div class="box">
+            <h3>Update status</h3>
+            <form asp-action="UpdateStatus" asp-route-id="@Model.Code" method="post" class="acts">
+                <div class="fld"><select name="status" aria-label="Quote status">
+                    @foreach (var s in QuoteStatusInfo.AdminChoices) { <option value="@s.DisplayName()" selected="@(s == Model.Status)">@s.DisplayName()</option> }
+                </select></div>
+                <button class="bt" type="submit">Update</button>
+            </form>
+            @if (!string.IsNullOrWhiteSpace(Model.InternalNote)) { <p class="m" style="margin-top:12px"><b>Internal note:</b> @Model.InternalNote</p> }
+        </div>
+    </div>
+
+    @if (Model.Items.Count > 0)
+    {
+        <h3>Requested products</h3>
+        <div class="tw"><table>
+            <tr><th>Product</th><th>SKU</th><th>Quantity</th><th>Unit price</th><th>Line total</th></tr>
+            @foreach (var i in Model.Items) { <tr><td><b>@i.ProductName</b></td><td>@i.Sku</td><td>@i.Quantity</td><td>@Fmt.Money(i.QuotedUnitPrice)</td><td>@Fmt.Money(i.LineTotal)</td></tr> }
+        </table></div>
+        <div class="box ord-tot">
+            <p class="sl"><span class="m">Subtotal</span> <b>@Fmt.Money(sub)</b></p>
+            <p class="sl"><span class="m">Tax (10%)</span> <b>@Fmt.Money(tax)</b></p>
+            <hr /><p class="sl"><b>Estimated total</b> <b class="tot">@Fmt.Money(sub + tax)</b></p>
+        </div>
+    }
+
+    <h3>Project details</h3>
+    <dl class="ord-info">
+        @Html.Raw(R("Delivery date", Model.TargetDeliveryDate))@Html.Raw(R("Budget (before tax)", Model.Budget))@Html.Raw(R("Delivery address", Model.DeliveryAddress))@Html.Raw(R("Project notes", Model.Notes))
+        <dt>Before tax</dt><dd><b>@Fmt.Money(Model.AmountBeforeTax)</b></dd>
+    </dl>
+    <p><a class="ord-back" asp-action="Index">← Back to quote requests</a></p>
+</div>

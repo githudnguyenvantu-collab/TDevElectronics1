@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Settings";
+    ViewBag.Page = "a-set";
+}
+
+@* Chuyển từ template 32-a-set.html. Giao diện do app.js, hero.js, chatbot.js dựng y như template; dữ liệu lấy từ CSDL qua SiteBridge (trong layout), admin-quotes-settings.js gửi thay đổi về /Admin/Settings/Sync. *@
+<div class="ab"><h1>Website and console settings</h1><p class="m">Changes to the website apply to every visitor straight away.</p><div id="ahb"></div><div id="ahp"></div><partial name="_EditPages" /><div id="acb"></div><div id="as"></div></div>
+
+@section Scripts {
+    <script src="~/js/hero.js" asp-append-version="true"></script>            @* Homepage banner (#ahb) *@
+    <script src="~/js/home-products.js" asp-append-version="true"></script>  @* Homepage products (#ahp) *@
+    <script src="~/js/admin-quotes-settings.js" asp-append-version="true"></script>
+}

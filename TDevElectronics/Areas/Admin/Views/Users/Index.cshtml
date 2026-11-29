@@ -1,0 +1,58 @@
+@model UserListViewModel
+@{
+    ViewData["Title"] = "Users";
+    ViewBag.Page = "adm-usr";
+    var activeInv = Model.Invites.Count(r => r.Status == "Active");
+}
+<div class="ab" data-crud="usr">
+    <h1>Good people. The right access.</h1>
+    <p class="m">@(Model.AdminCount + Model.CustomerCount) accounts · Manage customers and admin access.</p>
+
+    <div class="rx"><div class="cd"><span class="rb c">Customer</span><h3>Shops on the storefront</h3><p class="m"><small>Signs in at <b>Customer sign in</b>.</small></p><ul class="y"><li><b>✓</b>Browse, add to cart, check out</li><li><b>✓</b>Request and accept quotes</li><li><b>✓</b>View own orders and profile</li></ul><hr><ul class="n"><li><b>✕</b>Open the Admin console</li><li><b>✕</b>See other customers’ data</li></ul></div><div class="cd"><span class="rb a"><svg class="i"><use href="#i-shield" /></svg>Admin</span><h3>Runs the store</h3><p class="m"><small>Signs in at <b>Admin sign in</b> (separate page).</small></p><ul class="y"><li><b>✓</b>Manage products, categories and orders</li><li><b>✓</b>Respond to quotes, manage users and roles</li><li><b>✓</b>Change site and console settings</li></ul><hr><ul class="n"><li><b>✕</b>Place orders or use cart / checkout</li><li><b>✕</b>Request quotes (use a customer account)</li></ul></div></div>
+
+    <div class="tabs">
+        <a class="on" data-s="all">All users</a>
+        <a data-s="r:customer">Customers</a>
+        <a data-s="r:admin">Admins</a>
+        <a data-s="Inactive">Inactive</a>
+    </div>
+
+    <div class="tl">
+        <div class="sf"><svg class="i"><use href="#i-search" /></svg><input placeholder="Search name, email or company" /></div>
+        <div class="sel" data-sel="1"><span data-sl>All statuses</span> <svg class="i"><use href="#i-down" /></svg></div>
+        <span class="gap"></span>
+        <a class="bo" data-adm-exp="pdf">Export PDF <svg class="i"><use href="#i-dl" /></svg></a>
+        <a class="bo" data-adm-exp="xlsx">Export Excel <svg class="i"><use href="#i-dl" /></svg></a>
+    </div>
+
+    <div class="tw"><table>
+        <tr><th>Name</th><th>Email</th><th>Company</th><th>Role</th><th>Status</th><th>Action</th></tr>
+        @foreach (var u in Model.Users.Items)
+        {
+            <tr data-id="@u.Id" data-st="@(u.IsActive ? "Active" : "Inactive")" data-rl="@(u.Role == "Admin" ? "admin" : "customer")" data-name="@u.FullName" data-company="@u.Company" data-email="@u.Email" data-role="@u.Role" data-edit="@Url.Action("Edit", new { id = u.Id })" data-del="@Url.Action("Delete", new { id = u.Id })">
+                <td><b>@u.FullName</b></td><td>@u.Email</td><td>@u.Company</td>
+                <td>@u.Role</td>
+                <td><span class="tg@(u.IsActive ? "" : " n")">@(u.IsActive ? "Active" : "Inactive")</span></td>
+                <td class="act">Edit</td>
+            </tr>
+        }
+    </table></div>
+    <div class="pgn"><span class="m">Showing @Model.Users.Total of @Model.Users.Total accounts</span><div style="display:none"></div></div>
+
+    <div class="inv" id="inv"><div class="tl"><div><h2>Invite codes</h2><p class="m">One-time codes that let a new admin create their own sign-in account. A code is shown only once, so copy it as soon as you create it.</p></div><span class="gap"></span><a class="bt" data-adm-inv="new" data-url="@Url.Action("CreateInvite")">Create invite code <svg class="i"><use href="#i-plus" /></svg></a></div>
+        <div class="tw"><table id="inv-t">
+            <tr><th>Code</th><th>Email</th><th>Created</th><th>Expires</th><th>Status</th><th>Action</th></tr>
+            @foreach (var r in Model.Invites)
+            {
+                <tr><td><code data-notr>••••-••••-••••-••••-@r.Code.LastFour</code></td>
+                    <td>@if (r.Code.Email != null) { <span data-notr>@r.Code.Email</span> } else { <span class="m">Any email</span> }</td>
+                    <td>@Fmt.DateTime(r.Code.CreatedAt)@if (r.CreatedByName != null) { <small class="m" data-notr>@r.CreatedByName</small> }</td>
+                    <td>@Fmt.DateTime(r.Code.ExpiresAt)</td>
+                    <td><span class="tg @(r.Status == "Active" ? "" : r.Status == "Used" ? "b" : "a")">@r.Status</span></td>
+                    <td class="ia"><span role="button" tabindex="0" data-adm-inv="@(r.Status == "Active" ? "revoke" : "rm")" data-url="@Url.Action(r.Status == "Active" ? "RevokeInvite" : "RemoveInvite", new { id = r.Code.Id })" data-hint="@r.Code.LastFour">@(r.Status == "Active" ? "Revoke" : "Remove")</span></td></tr>
+            }
+            @if (!Model.Invites.Any()) { <tr><td colspan="6" class="m">No invite codes yet. Create one to let a new admin sign up.</td></tr> }
+        </table></div>
+        <p class="m" id="inv-n">@activeInv active · @Model.Invites.Count total</p>
+    </div>
+</div>

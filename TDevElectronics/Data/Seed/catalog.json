@@ -1,0 +1,2025 @@
+{
+  "categories": [
+    {
+      "Slug": "phones",
+      "Name": "Phones",
+      "Icon": "phone",
+      "Pill": "5G ready",
+      "Title": "Phones that keep up with you",
+      "Lead": "Big screens, long days and cameras that make everyday moments look good. Start with your budget.",
+      "Chips": [
+        "256GB storage",
+        "5G",
+        "Icy blue"
+      ],
+      "HeroKey": "phone",
+      "Low": 600,
+      "High": 1000,
+      "BandNotes": [
+        "Everyday phones that do the basics well.",
+        "The sweet spot for most people.",
+        "The best cameras and the biggest screens."
+      ],
+      "Order": 1
+    },
+    {
+      "Slug": "laptops",
+      "Name": "Laptops",
+      "Icon": "laptop",
+      "Pill": "Built for work",
+      "Title": "Power for the way you work",
+      "Lead": "Light enough for every commute, strong enough for the whole day. Compare ultralights, creator machines and business notebooks.",
+      "Chips": [
+        "Up to 18h battery",
+        "Team pricing",
+        "Free delivery"
+      ],
+      "HeroKey": "laptop",
+      "Low": 1000,
+      "High": 1500,
+      "BandNotes": [
+        "Reliable notebooks for school, home and everyday work.",
+        "Fast, light machines most teams choose.",
+        "Premium laptops for creators and power users."
+      ],
+      "Order": 2
+    },
+    {
+      "Slug": "audio",
+      "Name": "Audio",
+      "Icon": "headphones",
+      "Pill": "Audio",
+      "Title": "Hear more. Hear less noise.",
+      "Lead": "Over-ear comfort, pocket-sized buds or a speaker for the desk. Pick a type below or browse everything.",
+      "Chips": [
+        "Noise cancelling",
+        "Wireless",
+        "Long battery"
+      ],
+      "HeroKey": "headphones",
+      "Low": 100,
+      "High": 250,
+      "BandNotes": [
+        "Great sound that will not stretch your budget.",
+        "Our most popular earbuds and headphones.",
+        "Premium sound with the best noise cancelling."
+      ],
+      "Order": 3
+    },
+    {
+      "Slug": "office-furniture",
+      "Name": "Office Furniture",
+      "Icon": "chair",
+      "Pill": "Office furniture",
+      "Title": "Comfortable desks and chairs for the whole workday",
+      "Lead": "Ergonomic chairs, standing desks and storage for offices of every size. Pick a type below or browse everything.",
+      "Chips": [
+        "Ergonomic",
+        "Sit-stand",
+        "Bulk pricing"
+      ],
+      "HeroKey": "chair",
+      "Low": 150,
+      "High": 400,
+      "BandNotes": [
+        "Simple pieces that finish a desk setup.",
+        "The chairs and desks most teams choose.",
+        "Premium seating and desks built to last."
+      ],
+      "Order": 4
+    },
+    {
+      "Slug": "printers",
+      "Name": "Printers",
+      "Icon": "printer",
+      "Pill": "Printers",
+      "Title": "Find the right printer in seconds",
+      "Lead": "Tell us what you print most and we will narrow it down. Laser for speed, ink tank for low running costs.",
+      "Chips": [
+        "Wi-Fi",
+        "Duplex",
+        "Ink tank"
+      ],
+      "HeroKey": "printer",
+      "Low": 200,
+      "High": 400,
+      "BandNotes": [
+        "Compact printers for home and small desks.",
+        "All-rounders for busy small offices.",
+        "Fast, large-format and colour laser printers."
+      ],
+      "Order": 5
+    },
+    {
+      "Slug": "accessories",
+      "Name": "Accessories",
+      "Icon": "plug",
+      "Pill": "Accessories",
+      "Title": "Everything that completes your setup",
+      "Lead": "Hubs, chargers and cables, picked to work with the rest of your kit.",
+      "Chips": [
+        "Fast charging",
+        "USB-C",
+        "Genuine"
+      ],
+      "HeroKey": "hub",
+      "Low": 40,
+      "High": 100,
+      "BandNotes": [
+        "Small upgrades that make every day easier.",
+        "Chargers, hubs and power banks you will use daily.",
+        "Docks and cameras for a complete setup."
+      ],
+      "Order": 6
+    }
+  ],
+  "products": [
+    {
+      "Key": "laptop",
+      "Sku": "macbook-air-m4",
+      "Name": "MacBook Air M4",
+      "Brand": "Apple",
+      "Category": "laptops",
+      "Spec": "13.6-inch · 16GB / 256GB · Sky blue",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 1099
+        },
+        {
+          "MinQty": 10,
+          "Unit": 1049
+        },
+        {
+          "MinQty": 25,
+          "Unit": 999
+        }
+      ],
+      "Icon": null,
+      "Tint": 1,
+      "Rating": "4.9",
+      "Reviews": 128,
+      "Type": "Everyday",
+      "Stock": 120,
+      "Description": "Supercharged for your everyday. The beautifully light 13.6-inch Air brings all-day power to your ideas.",
+      "OverviewTitle": "Made for more possibilities",
+      "About": "The M4 chip makes multitasking feel effortless. A brilliant Liquid Retina display and 12MP Center Stage camera keep work and play looking their best.",
+      "Highlights": [
+        "Up to 18 hours of battery life",
+        "Silent, fanless design at just 1.24 kg",
+        "Built for Apple Intelligence"
+      ],
+      "Specs": [
+        "Display: 13.6″ Liquid Retina",
+        "Processor: Apple M4 · 10-core CPU",
+        "Memory: 16GB unified memory",
+        "Storage: 256GB SSD",
+        "Connectivity: 2 × Thunderbolt 4 · MagSafe",
+        "Warranty: 1 year · Apple limited warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "1-year Apple limited warranty",
+      "Colors": [
+        "Sky blue|#B9D3F5",
+        "Silver|#CBD2DB",
+        "Starlight|#D8CDB8",
+        "Midnight|#2B3548"
+      ],
+      "Options": [
+        "16GB / 256GB",
+        "16GB / 512GB"
+      ]
+    },
+    {
+      "Key": "headphones",
+      "Sku": "wh-1000xm5",
+      "Name": "Sony WH-1000XM5",
+      "Brand": "Sony",
+      "Category": "audio",
+      "Spec": "Wireless · Noise cancelling · Black",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 249
+        }
+      ],
+      "Icon": null,
+      "Tint": 1,
+      "Rating": "4.8",
+      "Reviews": 246,
+      "Type": "Over-ear",
+      "Stock": null,
+      "Description": "Industry-leading noise cancelling with a light, comfortable fit for long days and longer flights.",
+      "OverviewTitle": "Quiet the world around you",
+      "About": "Two processors and eight microphones work together to cancel noise, while soft-fit cushions keep you comfortable from the first call to the last song.",
+      "Highlights": [
+        "Up to 30 hours of battery life",
+        "Multipoint Bluetooth: connect two devices at once",
+        "Foldable design with a slim carry case"
+      ],
+      "Specs": [
+        "Type: Over-ear · wireless",
+        "Noise cancelling: Dual processors · 8 microphones",
+        "Battery: Up to 30 hours",
+        "Connectivity: Bluetooth 5.2 · multipoint",
+        "Weight: About 250 g",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "hub",
+      "Sku": "anker-565-hub",
+      "Name": "Anker 565 USB-C Hub",
+      "Brand": "Anker",
+      "Category": "accessories",
+      "Spec": "11-in-1 · 100W pass-through · Gray",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 79
+        },
+        {
+          "MinQty": 25,
+          "Unit": 69
+        }
+      ],
+      "Icon": null,
+      "Tint": 1,
+      "Rating": "4.7",
+      "Reviews": 92,
+      "Type": "Hub",
+      "Stock": null,
+      "Description": "Eleven ports in one compact hub, so a single USB-C cable runs your whole desk.",
+      "OverviewTitle": "One cable. Your whole desk.",
+      "About": "Plug in displays, storage, network and charging through a single USB-C connection. Power passes through to your laptop so it keeps charging while you work.",
+      "Highlights": [
+        "11 ports in one slim aluminium body",
+        "100W power pass-through for your laptop",
+        "Ready for dual-monitor desk setups"
+      ],
+      "Specs": [
+        "Ports: 11-in-1",
+        "Charging: 100W power pass-through",
+        "Colour: Gray",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "phone",
+      "Sku": "galaxy-s25",
+      "Name": "Galaxy S25",
+      "Brand": "Samsung",
+      "Category": "phones",
+      "Spec": "256GB · 5G · Icy blue",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 799
+        }
+      ],
+      "Icon": null,
+      "Tint": 1,
+      "Rating": "4.8",
+      "Reviews": 174,
+      "Type": "Everyday",
+      "Stock": null,
+      "Description": "A fast, bright everyday phone with a camera that keeps up with you.",
+      "OverviewTitle": "Fast. Bright. Always ready.",
+      "About": "Galaxy S25 pairs a vivid 6.2-inch display with a powerful processor and a flexible triple camera, wrapped in a pocketable design.",
+      "Highlights": [
+        "256GB of storage for photos, apps and files",
+        "5G ready for fast downloads on the go",
+        "All-day battery with fast charging"
+      ],
+      "Specs": [
+        "Display: 6.2″ Dynamic AMOLED 2X",
+        "Storage: 256GB",
+        "Network: 5G",
+        "Colour: Icy blue",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "printer",
+      "Sku": "hp-laserjet-m404dn",
+      "Name": "HP LaserJet Pro M404dn",
+      "Brand": "HP",
+      "Category": "printers",
+      "Spec": "Mono laser · 38 ppm · Duplex · Ethernet",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 249
+        },
+        {
+          "MinQty": 10,
+          "Unit": 229
+        }
+      ],
+      "Icon": null,
+      "Tint": 1,
+      "Rating": "4.9",
+      "Reviews": 63,
+      "Type": "Office",
+      "Stock": null,
+      "Description": "A fast, dependable mono laser printer for busy small offices.",
+      "OverviewTitle": "Built for the busy office",
+      "About": "Print up to 38 pages a minute with automatic two-sided printing and a wired network connection that every desk can share.",
+      "Highlights": [
+        "38 pages per minute",
+        "Automatic duplex (two-sided) printing",
+        "Gigabit Ethernet for shared offices"
+      ],
+      "Specs": [
+        "Type: Mono laser",
+        "Speed: 38 ppm",
+        "Duplex: Automatic",
+        "Connectivity: Ethernet · USB",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "chair",
+      "Sku": "ergohuman-elite",
+      "Name": "Ergohuman Elite Mesh Chair",
+      "Brand": "Ergohuman",
+      "Category": "office-furniture",
+      "Spec": "Mesh back · Headrest · 4D armrests",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 529
+        },
+        {
+          "MinQty": 10,
+          "Unit": 479
+        }
+      ],
+      "Icon": null,
+      "Tint": 1,
+      "Rating": "4.6",
+      "Reviews": 112,
+      "Type": "Seating",
+      "Stock": 8,
+      "Description": "A fully adjustable ergonomic chair that supports you through the whole workday.",
+      "OverviewTitle": "Support that moves with you",
+      "About": "A breathable mesh back, adjustable headrest and 4D armrests let you tune the fit to your body, so long days feel easier.",
+      "Highlights": [
+        "Breathable mesh back",
+        "Adjustable headrest",
+        "4D armrests that move in every direction"
+      ],
+      "Specs": [
+        "Back: Mesh",
+        "Headrest: Adjustable",
+        "Armrests: 4D adjustable",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "airpods",
+      "Sku": "airpods-pro-2",
+      "Name": "AirPods Pro 2",
+      "Brand": "Apple",
+      "Category": "audio",
+      "Spec": "USB-C · Active noise cancellation",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 199
+        }
+      ],
+      "Icon": null,
+      "Tint": 1,
+      "Rating": "4.9",
+      "Reviews": 318,
+      "Type": "Earbuds",
+      "Stock": null,
+      "Description": "Active noise cancellation and rich sound in a pocket-sized case.",
+      "OverviewTitle": "Sound that adapts to you",
+      "About": "AirPods Pro 2 block out the world with Active Noise Cancellation and let it back in with Transparency mode, all in a compact USB-C charging case.",
+      "Highlights": [
+        "Active Noise Cancellation and Transparency mode",
+        "USB-C charging case",
+        "Soft tips in several sizes for a secure fit"
+      ],
+      "Specs": [
+        "Chip: Apple H2",
+        "Noise control: Active Noise Cancellation · Transparency",
+        "Case: USB-C charging",
+        "Warranty: 1 year · Apple limited warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "1-year Apple limited warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "iphone-16",
+      "Sku": "iphone-16",
+      "Name": "iPhone 16",
+      "Brand": "Apple",
+      "Category": "phones",
+      "Spec": "128GB · A18 · Ultramarine",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 799
+        }
+      ],
+      "Icon": "phone",
+      "Tint": 2,
+      "Rating": "4.8",
+      "Reviews": 163,
+      "Type": "Everyday",
+      "Stock": null,
+      "Description": "128GB · A18 · Ultramarine.",
+      "OverviewTitle": "About this device",
+      "About": "128GB · A18 · Ultramarine. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "128GB",
+        "A18",
+        "Ultramarine"
+      ],
+      "Specs": [
+        "Brand: Apple",
+        "Category: Phones",
+        "Details: 128GB · A18 · Ultramarine",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "iphone-16-pro",
+      "Sku": "iphone-16-pro",
+      "Name": "iPhone 16 Pro",
+      "Brand": "Apple",
+      "Category": "phones",
+      "Spec": "256GB · Titanium · 48MP camera",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 999
+        }
+      ],
+      "Icon": "phone",
+      "Tint": 1,
+      "Rating": "4.9",
+      "Reviews": 101,
+      "Type": "Camera",
+      "Stock": null,
+      "Description": "256GB · Titanium · 48MP camera.",
+      "OverviewTitle": "About this device",
+      "About": "256GB · Titanium · 48MP camera. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "256GB",
+        "Titanium",
+        "48MP camera"
+      ],
+      "Specs": [
+        "Brand: Apple",
+        "Category: Phones",
+        "Details: 256GB · Titanium · 48MP camera",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "pixel-9",
+      "Sku": "pixel-9",
+      "Name": "Pixel 9",
+      "Brand": "Google",
+      "Category": "phones",
+      "Spec": "128GB · Tensor G4 · Peony",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 699
+        }
+      ],
+      "Icon": "phone",
+      "Tint": 3,
+      "Rating": "4.7",
+      "Reviews": 89,
+      "Type": "Everyday",
+      "Stock": null,
+      "Description": "128GB · Tensor G4 · Peony.",
+      "OverviewTitle": "About this device",
+      "About": "128GB · Tensor G4 · Peony. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "128GB",
+        "Tensor G4",
+        "Peony"
+      ],
+      "Specs": [
+        "Brand: Google",
+        "Category: Phones",
+        "Details: 128GB · Tensor G4 · Peony",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "pixel-9a",
+      "Sku": "pixel-9a",
+      "Name": "Pixel 9a",
+      "Brand": "Google",
+      "Category": "phones",
+      "Spec": "128GB · 7 years of updates",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 499
+        }
+      ],
+      "Icon": "phone",
+      "Tint": 2,
+      "Rating": "4.6",
+      "Reviews": 126,
+      "Type": "Value",
+      "Stock": null,
+      "Description": "128GB · 7 years of updates.",
+      "OverviewTitle": "About this device",
+      "About": "128GB · 7 years of updates. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "128GB",
+        "7 years of updates"
+      ],
+      "Specs": [
+        "Brand: Google",
+        "Category: Phones",
+        "Details: 128GB · 7 years of updates",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "galaxy-a56",
+      "Sku": "galaxy-a56",
+      "Name": "Galaxy A56",
+      "Brand": "Samsung",
+      "Category": "phones",
+      "Spec": "128GB · 5G · Two-day battery",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 449
+        }
+      ],
+      "Icon": "phone",
+      "Tint": 1,
+      "Rating": "4.6",
+      "Reviews": 200,
+      "Type": "Value",
+      "Stock": null,
+      "Description": "128GB · 5G · Two-day battery.",
+      "OverviewTitle": "About this device",
+      "About": "128GB · 5G · Two-day battery. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "128GB",
+        "5G",
+        "Two-day battery"
+      ],
+      "Specs": [
+        "Brand: Samsung",
+        "Category: Phones",
+        "Details: 128GB · 5G · Two-day battery",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "galaxy-s25-ultra",
+      "Sku": "galaxy-s25-ultra",
+      "Name": "Galaxy S25 Ultra",
+      "Brand": "Samsung",
+      "Category": "phones",
+      "Spec": "512GB · S Pen · 200MP camera",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 1299
+        }
+      ],
+      "Icon": "phone",
+      "Tint": 3,
+      "Rating": "4.9",
+      "Reviews": 212,
+      "Type": "Camera",
+      "Stock": null,
+      "Description": "512GB · S Pen · 200MP camera.",
+      "OverviewTitle": "About this device",
+      "About": "512GB · S Pen · 200MP camera. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "512GB",
+        "S Pen",
+        "200MP camera"
+      ],
+      "Specs": [
+        "Brand: Samsung",
+        "Category: Phones",
+        "Details: 512GB · S Pen · 200MP camera",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "galaxy-z-fold6",
+      "Sku": "galaxy-z-fold6",
+      "Name": "Galaxy Z Fold6",
+      "Brand": "Samsung",
+      "Category": "phones",
+      "Spec": "Folds open to 7.6 inches · 256GB",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 1799
+        }
+      ],
+      "Icon": "phone",
+      "Tint": 2,
+      "Rating": "4.6",
+      "Reviews": 138,
+      "Type": "Foldable",
+      "Stock": null,
+      "Description": "Folds open to 7.6 inches · 256GB.",
+      "OverviewTitle": "About this device",
+      "About": "Folds open to 7.6 inches · 256GB. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Folds open to 7.6 inches",
+        "256GB"
+      ],
+      "Specs": [
+        "Brand: Samsung",
+        "Category: Phones",
+        "Details: Folds open to 7.6 inches · 256GB",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "macbook-pro-14",
+      "Sku": "macbook-pro-14-m4",
+      "Name": "MacBook Pro 14 M4",
+      "Brand": "Apple",
+      "Category": "laptops",
+      "Spec": "14.2-inch · 16GB / 512GB · Space black",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 1599
+        }
+      ],
+      "Icon": "laptop",
+      "Tint": 2,
+      "Rating": "4.9",
+      "Reviews": 138,
+      "Type": "Creators",
+      "Stock": null,
+      "Description": "14.2-inch · 16GB / 512GB · Space black.",
+      "OverviewTitle": "About this device",
+      "About": "14.2-inch · 16GB / 512GB · Space black. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "14.2-inch",
+        "16GB / 512GB",
+        "Space black"
+      ],
+      "Specs": [
+        "Brand: Apple",
+        "Category: Laptops",
+        "Details: 14.2-inch · 16GB / 512GB · Space black",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "dell-xps-13",
+      "Sku": "dell-xps-13",
+      "Name": "Dell XPS 13",
+      "Brand": "Dell",
+      "Category": "laptops",
+      "Spec": "13.4-inch · 16GB / 512GB · Platinum",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 1199
+        }
+      ],
+      "Icon": "laptop",
+      "Tint": 1,
+      "Rating": "4.6",
+      "Reviews": 237,
+      "Type": "Everyday",
+      "Stock": null,
+      "Description": "13.4-inch · 16GB / 512GB · Platinum.",
+      "OverviewTitle": "About this device",
+      "About": "13.4-inch · 16GB / 512GB · Platinum. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "13.4-inch",
+        "16GB / 512GB",
+        "Platinum"
+      ],
+      "Specs": [
+        "Brand: Dell",
+        "Category: Laptops",
+        "Details: 13.4-inch · 16GB / 512GB · Platinum",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "latitude-7450",
+      "Sku": "latitude-7450",
+      "Name": "Dell Latitude 7450",
+      "Brand": "Dell",
+      "Category": "laptops",
+      "Spec": "14-inch · 16GB / 512GB · vPro",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 1399
+        }
+      ],
+      "Icon": "laptop",
+      "Tint": 3,
+      "Rating": "4.7",
+      "Reviews": 101,
+      "Type": "Business",
+      "Stock": null,
+      "Description": "14-inch · 16GB / 512GB · vPro.",
+      "OverviewTitle": "About this device",
+      "About": "14-inch · 16GB / 512GB · vPro. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "14-inch",
+        "16GB / 512GB",
+        "vPro"
+      ],
+      "Specs": [
+        "Brand: Dell",
+        "Category: Laptops",
+        "Details: 14-inch · 16GB / 512GB · vPro",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "thinkpad-x1",
+      "Sku": "thinkpad-x1",
+      "Name": "ThinkPad X1 Carbon",
+      "Brand": "Lenovo",
+      "Category": "laptops",
+      "Spec": "14-inch · 32GB / 1TB · 1.1 kg",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 1649
+        }
+      ],
+      "Icon": "laptop",
+      "Tint": 2,
+      "Rating": "4.8",
+      "Reviews": 237,
+      "Type": "Business",
+      "Stock": null,
+      "Description": "14-inch · 32GB / 1TB · 1.1 kg.",
+      "OverviewTitle": "About this device",
+      "About": "14-inch · 32GB / 1TB · 1.1 kg. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "14-inch",
+        "32GB / 1TB",
+        "1.1 kg"
+      ],
+      "Specs": [
+        "Brand: Lenovo",
+        "Category: Laptops",
+        "Details: 14-inch · 32GB / 1TB · 1.1 kg",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "galaxy-book4-pro",
+      "Sku": "galaxy-book4-pro",
+      "Name": "Galaxy Book4 Pro",
+      "Brand": "Samsung",
+      "Category": "laptops",
+      "Spec": "14-inch AMOLED · 16GB / 512GB",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 1449
+        }
+      ],
+      "Icon": "laptop",
+      "Tint": 1,
+      "Rating": "4.5",
+      "Reviews": 212,
+      "Type": "Creators",
+      "Stock": null,
+      "Description": "14-inch AMOLED · 16GB / 512GB.",
+      "OverviewTitle": "About this device",
+      "About": "14-inch AMOLED · 16GB / 512GB. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "14-inch AMOLED",
+        "16GB / 512GB"
+      ],
+      "Specs": [
+        "Brand: Samsung",
+        "Category: Laptops",
+        "Details: 14-inch AMOLED · 16GB / 512GB",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "surface-laptop-7",
+      "Sku": "surface-laptop-7",
+      "Name": "Surface Laptop 7",
+      "Brand": "Microsoft",
+      "Category": "laptops",
+      "Spec": "13.8-inch · 16GB / 256GB · Snapdragon",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 999
+        }
+      ],
+      "Icon": "laptop",
+      "Tint": 3,
+      "Rating": "4.5",
+      "Reviews": 212,
+      "Type": "Everyday",
+      "Stock": null,
+      "Description": "13.8-inch · 16GB / 256GB · Snapdragon.",
+      "OverviewTitle": "About this device",
+      "About": "13.8-inch · 16GB / 256GB · Snapdragon. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "13.8-inch",
+        "16GB / 256GB",
+        "Snapdragon"
+      ],
+      "Specs": [
+        "Brand: Microsoft",
+        "Category: Laptops",
+        "Details: 13.8-inch · 16GB / 256GB · Snapdragon",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "chromebook-plus",
+      "Sku": "chromebook-plus",
+      "Name": "Acer Chromebook Plus",
+      "Brand": "Acer",
+      "Category": "laptops",
+      "Spec": "14-inch · 8GB / 128GB · Silver",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 399
+        }
+      ],
+      "Icon": "laptop",
+      "Tint": 1,
+      "Rating": "4.4",
+      "Reviews": 175,
+      "Type": "Budget",
+      "Stock": null,
+      "Description": "14-inch · 8GB / 128GB · Silver.",
+      "OverviewTitle": "About this device",
+      "About": "14-inch · 8GB / 128GB · Silver. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "14-inch",
+        "8GB / 128GB",
+        "Silver"
+      ],
+      "Specs": [
+        "Brand: Acer",
+        "Category: Laptops",
+        "Details: 14-inch · 8GB / 128GB · Silver",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "airpods-max",
+      "Sku": "airpods-max",
+      "Name": "AirPods Max",
+      "Brand": "Apple",
+      "Category": "audio",
+      "Spec": "Spatial audio · USB-C · 20h battery",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 549
+        }
+      ],
+      "Icon": "headphones",
+      "Tint": 2,
+      "Rating": "4.7",
+      "Reviews": 237,
+      "Type": "Over-ear",
+      "Stock": null,
+      "Description": "Spatial audio · USB-C · 20h battery.",
+      "OverviewTitle": "About this device",
+      "About": "Spatial audio · USB-C · 20h battery. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Spatial audio",
+        "USB-C",
+        "20h battery"
+      ],
+      "Specs": [
+        "Brand: Apple",
+        "Category: Audio",
+        "Details: Spatial audio · USB-C · 20h battery",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "galaxy-buds3-pro",
+      "Sku": "galaxy-buds3-pro",
+      "Name": "Galaxy Buds3 Pro",
+      "Brand": "Samsung",
+      "Category": "audio",
+      "Spec": "ANC · 24-bit audio · Silver",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 249
+        }
+      ],
+      "Icon": "headphones",
+      "Tint": 1,
+      "Rating": "4.6",
+      "Reviews": 212,
+      "Type": "Earbuds",
+      "Stock": null,
+      "Description": "ANC · 24-bit audio · Silver.",
+      "OverviewTitle": "About this device",
+      "About": "ANC · 24-bit audio · Silver. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "ANC",
+        "24-bit audio",
+        "Silver"
+      ],
+      "Specs": [
+        "Brand: Samsung",
+        "Category: Audio",
+        "Details: ANC · 24-bit audio · Silver",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "wf-1000xm5",
+      "Sku": "sony-wf-1000xm5",
+      "Name": "Sony WF-1000XM5",
+      "Brand": "Sony",
+      "Category": "audio",
+      "Spec": "Noise cancelling · 8h battery",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 299
+        }
+      ],
+      "Icon": "headphones",
+      "Tint": 3,
+      "Rating": "4.8",
+      "Reviews": 200,
+      "Type": "Earbuds",
+      "Stock": null,
+      "Description": "Noise cancelling · 8h battery.",
+      "OverviewTitle": "About this device",
+      "About": "Noise cancelling · 8h battery. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Noise cancelling",
+        "8h battery"
+      ],
+      "Specs": [
+        "Brand: Sony",
+        "Category: Audio",
+        "Details: Noise cancelling · 8h battery",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "pixel-buds-pro-2",
+      "Sku": "pixel-buds-pro-2",
+      "Name": "Pixel Buds Pro 2",
+      "Brand": "Google",
+      "Category": "audio",
+      "Spec": "ANC · Fits small ears · Hazel",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 229
+        }
+      ],
+      "Icon": "headphones",
+      "Tint": 2,
+      "Rating": "4.5",
+      "Reviews": 212,
+      "Type": "Earbuds",
+      "Stock": null,
+      "Description": "ANC · Fits small ears · Hazel.",
+      "OverviewTitle": "About this device",
+      "About": "ANC · Fits small ears · Hazel. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "ANC",
+        "Fits small ears",
+        "Hazel"
+      ],
+      "Specs": [
+        "Brand: Google",
+        "Category: Audio",
+        "Details: ANC · Fits small ears · Hazel",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "soundcore-space-one",
+      "Sku": "soundcore-space-one",
+      "Name": "Soundcore Space One",
+      "Brand": "Anker",
+      "Category": "audio",
+      "Spec": "ANC · 40h battery · Midnight",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 99
+        }
+      ],
+      "Icon": "headphones",
+      "Tint": 1,
+      "Rating": "4.5",
+      "Reviews": 113,
+      "Type": "Over-ear",
+      "Stock": null,
+      "Description": "ANC · 40h battery · Midnight.",
+      "OverviewTitle": "About this device",
+      "About": "ANC · 40h battery · Midnight. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "ANC",
+        "40h battery",
+        "Midnight"
+      ],
+      "Specs": [
+        "Brand: Anker",
+        "Category: Audio",
+        "Details: ANC · 40h battery · Midnight",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "srs-xb100",
+      "Sku": "srs-xb100",
+      "Name": "Sony SRS-XB100",
+      "Brand": "Sony",
+      "Category": "audio",
+      "Spec": "Waterproof speaker · 16h battery",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 59
+        }
+      ],
+      "Icon": "headphones",
+      "Tint": 3,
+      "Rating": "4.6",
+      "Reviews": 163,
+      "Type": "Speaker",
+      "Stock": null,
+      "Description": "Waterproof speaker · 16h battery.",
+      "OverviewTitle": "About this device",
+      "About": "Waterproof speaker · 16h battery. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Waterproof speaker",
+        "16h battery"
+      ],
+      "Specs": [
+        "Brand: Sony",
+        "Category: Audio",
+        "Details: Waterproof speaker · 16h battery",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "flexispot-e7",
+      "Sku": "flexispot-e7",
+      "Name": "Flexispot E7 Standing Desk",
+      "Brand": "Flexispot",
+      "Category": "office-furniture",
+      "Spec": "Electric sit-stand · 140×70cm · Dual motor",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 449
+        }
+      ],
+      "Icon": "desk",
+      "Tint": 1,
+      "Rating": "4.8",
+      "Reviews": 64,
+      "Type": "Desk",
+      "Stock": null,
+      "Description": "Electric sit-stand · 140×70cm · Dual motor.",
+      "OverviewTitle": "About this device",
+      "About": "Electric sit-stand · 140×70cm · Dual motor. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Electric sit-stand",
+        "140×70cm",
+        "Dual motor"
+      ],
+      "Specs": [
+        "Brand: Flexispot",
+        "Category: Office Furniture",
+        "Details: Electric sit-stand · 140×70cm · Dual motor",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "hbada-e3",
+      "Sku": "hbada-e3",
+      "Name": "HBADA E3 Ergonomic Chair",
+      "Brand": "HBADA",
+      "Category": "office-furniture",
+      "Spec": "Lumbar support · Mesh back · Tilt lock",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 179
+        }
+      ],
+      "Icon": "chair",
+      "Tint": 3,
+      "Rating": "4.5",
+      "Reviews": 126,
+      "Type": "Seating",
+      "Stock": null,
+      "Description": "Lumbar support · Mesh back · Tilt lock.",
+      "OverviewTitle": "About this device",
+      "About": "Lumbar support · Mesh back · Tilt lock. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Lumbar support",
+        "Mesh back",
+        "Tilt lock"
+      ],
+      "Specs": [
+        "Brand: HBADA",
+        "Category: Office Furniture",
+        "Details: Lumbar support · Mesh back · Tilt lock",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "ikea-idasen",
+      "Sku": "ikea-idasen",
+      "Name": "IKEA IDÅSEN Standing Desk",
+      "Brand": "IKEA",
+      "Category": "office-furniture",
+      "Spec": "Sit/stand · 160×80cm · Memory presets",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 399
+        }
+      ],
+      "Icon": "desk",
+      "Tint": 2,
+      "Rating": "4.6",
+      "Reviews": 237,
+      "Type": "Desk",
+      "Stock": null,
+      "Description": "Sit/stand · 160×80cm · Memory presets.",
+      "OverviewTitle": "About this device",
+      "About": "Sit/stand · 160×80cm · Memory presets. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Sit/stand",
+        "160×80cm",
+        "Memory presets"
+      ],
+      "Specs": [
+        "Brand: IKEA",
+        "Category: Office Furniture",
+        "Details: Sit/stand · 160×80cm · Memory presets",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "hirsh-cabinet",
+      "Sku": "hirsh-cabinet",
+      "Name": "Hirsh 3-Drawer Cabinet",
+      "Brand": "Hirsh",
+      "Category": "office-furniture",
+      "Spec": "Steel · Lockable · A4 files",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 129
+        }
+      ],
+      "Icon": "desk",
+      "Tint": 3,
+      "Rating": "4.4",
+      "Reviews": 101,
+      "Type": "Storage",
+      "Stock": null,
+      "Description": "Steel · Lockable · A4 files.",
+      "OverviewTitle": "About this device",
+      "About": "Steel · Lockable · A4 files. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Steel",
+        "Lockable",
+        "A4 files"
+      ],
+      "Specs": [
+        "Brand: Hirsh",
+        "Category: Office Furniture",
+        "Details: Steel · Lockable · A4 files",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "ergotron-lx",
+      "Sku": "ergotron-lx",
+      "Name": "Ergotron LX Monitor Arm",
+      "Brand": "Ergotron",
+      "Category": "office-furniture",
+      "Spec": "Single arm · Up to 32-inch · Clamp mount",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 149
+        }
+      ],
+      "Icon": "laptop",
+      "Tint": 1,
+      "Rating": "4.8",
+      "Reviews": 237,
+      "Type": "Setup",
+      "Stock": null,
+      "Description": "Single arm · Up to 32-inch · Clamp mount.",
+      "OverviewTitle": "About this device",
+      "About": "Single arm · Up to 32-inch · Clamp mount. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Single arm",
+        "Up to 32-inch",
+        "Clamp mount"
+      ],
+      "Specs": [
+        "Brand: Ergotron",
+        "Category: Office Furniture",
+        "Details: Single arm · Up to 32-inch · Clamp mount",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "solemate-footrest",
+      "Sku": "solemate-footrest",
+      "Name": "Kensington SoleMate Footrest",
+      "Brand": "Kensington",
+      "Category": "office-furniture",
+      "Spec": "Adjustable height · Memory foam · Non-slip",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 59
+        }
+      ],
+      "Icon": "chair",
+      "Tint": 2,
+      "Rating": "4.5",
+      "Reviews": 249,
+      "Type": "Comfort",
+      "Stock": null,
+      "Description": "Adjustable height · Memory foam · Non-slip.",
+      "OverviewTitle": "About this device",
+      "About": "Adjustable height · Memory foam · Non-slip. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Adjustable height",
+        "Memory foam",
+        "Non-slip"
+      ],
+      "Specs": [
+        "Brand: Kensington",
+        "Category: Office Furniture",
+        "Details: Adjustable height · Memory foam · Non-slip",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "meeting-table",
+      "Sku": "meeting-table",
+      "Name": "Conference Table 6ft",
+      "Brand": "Flash Furniture",
+      "Category": "office-furniture",
+      "Spec": "Seats 6–8 · Cable ports · Walnut",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 349
+        }
+      ],
+      "Icon": "desk",
+      "Tint": 3,
+      "Rating": "4.5",
+      "Reviews": 101,
+      "Type": "Meeting",
+      "Stock": null,
+      "Description": "Seats 6–8 · Cable ports · Walnut.",
+      "OverviewTitle": "About this device",
+      "About": "Seats 6–8 · Cable ports · Walnut. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Seats 6–8",
+        "Cable ports",
+        "Walnut"
+      ],
+      "Specs": [
+        "Brand: Flash Furniture",
+        "Category: Office Furniture",
+        "Details: Seats 6–8 · Cable ports · Walnut",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "brother-mfc-l2750dw",
+      "Sku": "brother-mfc-l2750dw",
+      "Name": "Brother MFC-L2750DW",
+      "Brand": "Brother",
+      "Category": "printers",
+      "Spec": "Mono laser · Print, scan, copy, fax · Wi-Fi",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 299
+        }
+      ],
+      "Icon": "printer",
+      "Tint": 1,
+      "Rating": "4.7",
+      "Reviews": 113,
+      "Type": "All-in-one",
+      "Stock": null,
+      "Description": "Mono laser · Print, scan, copy, fax · Wi-Fi.",
+      "OverviewTitle": "About this device",
+      "About": "Mono laser · Print, scan, copy, fax · Wi-Fi. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Mono laser",
+        "Print, scan, copy, fax",
+        "Wi-Fi"
+      ],
+      "Specs": [
+        "Brand: Brother",
+        "Category: Printers",
+        "Details: Mono laser · Print, scan, copy, fax · Wi-Fi",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "canon-g3770",
+      "Sku": "canon-g3770",
+      "Name": "Canon PIXMA G3770",
+      "Brand": "Canon",
+      "Category": "printers",
+      "Spec": "Ink tank · Wi-Fi · Print, scan, copy",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 219
+        }
+      ],
+      "Icon": "printer",
+      "Tint": 3,
+      "Rating": "4.5",
+      "Reviews": 237,
+      "Type": "Ink tank",
+      "Stock": null,
+      "Description": "Ink tank · Wi-Fi · Print, scan, copy.",
+      "OverviewTitle": "About this device",
+      "About": "Ink tank · Wi-Fi · Print, scan, copy. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Ink tank",
+        "Wi-Fi",
+        "Print, scan, copy"
+      ],
+      "Specs": [
+        "Brand: Canon",
+        "Category: Printers",
+        "Details: Ink tank · Wi-Fi · Print, scan, copy",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "epson-l3250",
+      "Sku": "epson-l3250",
+      "Name": "Epson EcoTank L3250",
+      "Brand": "Epson",
+      "Category": "printers",
+      "Spec": "Ink tank · Wi-Fi · 5,760 dpi",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 199
+        }
+      ],
+      "Icon": "printer",
+      "Tint": 2,
+      "Rating": "4.7",
+      "Reviews": 237,
+      "Type": "Ink tank",
+      "Stock": null,
+      "Description": "Ink tank · Wi-Fi · 5,760 dpi.",
+      "OverviewTitle": "About this device",
+      "About": "Ink tank · Wi-Fi · 5,760 dpi. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Ink tank",
+        "Wi-Fi",
+        "5,760 dpi"
+      ],
+      "Specs": [
+        "Brand: Epson",
+        "Category: Printers",
+        "Details: Ink tank · Wi-Fi · 5,760 dpi",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "hp-m454dw",
+      "Sku": "hp-m454dw",
+      "Name": "HP Color LaserJet M454dw",
+      "Brand": "HP",
+      "Category": "printers",
+      "Spec": "Colour laser · 28 ppm · Duplex · Wi-Fi",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 499
+        }
+      ],
+      "Icon": "printer",
+      "Tint": 1,
+      "Rating": "4.6",
+      "Reviews": 163,
+      "Type": "Colour laser",
+      "Stock": null,
+      "Description": "Colour laser · 28 ppm · Duplex · Wi-Fi.",
+      "OverviewTitle": "About this device",
+      "About": "Colour laser · 28 ppm · Duplex · Wi-Fi. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Colour laser",
+        "28 ppm",
+        "Duplex",
+        "Wi-Fi"
+      ],
+      "Specs": [
+        "Brand: HP",
+        "Category: Printers",
+        "Details: Colour laser · 28 ppm · Duplex · Wi-Fi",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "brother-hl-l2370dw",
+      "Sku": "brother-hl-l2370dw",
+      "Name": "Brother HL-L2370DW",
+      "Brand": "Brother",
+      "Category": "printers",
+      "Spec": "Compact mono laser · Duplex · Wi-Fi",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 169
+        }
+      ],
+      "Icon": "printer",
+      "Tint": 3,
+      "Rating": "4.5",
+      "Reviews": 76,
+      "Type": "Compact",
+      "Stock": null,
+      "Description": "Compact mono laser · Duplex · Wi-Fi.",
+      "OverviewTitle": "About this device",
+      "About": "Compact mono laser · Duplex · Wi-Fi. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Compact mono laser",
+        "Duplex",
+        "Wi-Fi"
+      ],
+      "Specs": [
+        "Brand: Brother",
+        "Category: Printers",
+        "Details: Compact mono laser · Duplex · Wi-Fi",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "epson-l15150",
+      "Sku": "epson-l15150",
+      "Name": "Epson EcoTank L15150",
+      "Brand": "Epson",
+      "Category": "printers",
+      "Spec": "A3 · Ink tank · Duplex · Wi-Fi",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 749
+        }
+      ],
+      "Icon": "printer",
+      "Tint": 2,
+      "Rating": "4.6",
+      "Reviews": 64,
+      "Type": "A3",
+      "Stock": null,
+      "Description": "A3 · Ink tank · Duplex · Wi-Fi.",
+      "OverviewTitle": "About this device",
+      "About": "A3 · Ink tank · Duplex · Wi-Fi. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "A3",
+        "Ink tank",
+        "Duplex",
+        "Wi-Fi"
+      ],
+      "Specs": [
+        "Brand: Epson",
+        "Category: Printers",
+        "Details: A3 · Ink tank · Duplex · Wi-Fi",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "brother-ql-820nwb",
+      "Sku": "brother-ql-820nwb",
+      "Name": "Brother QL-820NWB",
+      "Brand": "Brother",
+      "Category": "printers",
+      "Spec": "Label printer · Wi-Fi · Auto-cutter",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 189
+        }
+      ],
+      "Icon": "printer",
+      "Tint": 1,
+      "Rating": "4.8",
+      "Reviews": 249,
+      "Type": "Labels",
+      "Stock": null,
+      "Description": "Label printer · Wi-Fi · Auto-cutter.",
+      "OverviewTitle": "About this device",
+      "About": "Label printer · Wi-Fi · Auto-cutter. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Label printer",
+        "Wi-Fi",
+        "Auto-cutter"
+      ],
+      "Specs": [
+        "Brand: Brother",
+        "Category: Printers",
+        "Details: Label printer · Wi-Fi · Auto-cutter",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "power-bank-737",
+      "Sku": "anker-737-powerbank",
+      "Name": "Anker 737 Power Bank",
+      "Brand": "Anker",
+      "Category": "accessories",
+      "Spec": "24,000mAh · 140W · Smart display",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 109
+        }
+      ],
+      "Icon": "bolt",
+      "Tint": 1,
+      "Rating": "4.7",
+      "Reviews": 138,
+      "Type": "Power",
+      "Stock": null,
+      "Description": "24,000mAh · 140W · Smart display.",
+      "OverviewTitle": "About this device",
+      "About": "24,000mAh · 140W · Smart display. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "24,000mAh",
+        "140W",
+        "Smart display"
+      ],
+      "Specs": [
+        "Brand: Anker",
+        "Category: Accessories",
+        "Details: 24,000mAh · 140W · Smart display",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "nano-65w",
+      "Sku": "nano-65w",
+      "Name": "Anker Nano 65W Charger",
+      "Brand": "Anker",
+      "Category": "accessories",
+      "Spec": "GaN · 2 USB-C + 1 USB-A",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 35
+        }
+      ],
+      "Icon": "plug",
+      "Tint": 2,
+      "Rating": "4.8",
+      "Reviews": 126,
+      "Type": "Power",
+      "Stock": null,
+      "Description": "GaN · 2 USB-C + 1 USB-A.",
+      "OverviewTitle": "About this device",
+      "About": "GaN · 2 USB-C + 1 USB-A. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "GaN",
+        "2 USB-C + 1 USB-A"
+      ],
+      "Specs": [
+        "Brand: Anker",
+        "Category: Accessories",
+        "Details: GaN · 2 USB-C + 1 USB-A",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "magsafe-charger",
+      "Sku": "magsafe-charger",
+      "Name": "MagSafe Charger",
+      "Brand": "Apple",
+      "Category": "accessories",
+      "Spec": "25W · 1m USB-C cable",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 39
+        }
+      ],
+      "Icon": "bolt",
+      "Tint": 3,
+      "Rating": "4.6",
+      "Reviews": 175,
+      "Type": "Power",
+      "Stock": null,
+      "Description": "25W · 1m USB-C cable.",
+      "OverviewTitle": "About this device",
+      "About": "25W · 1m USB-C cable. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "25W",
+        "1m USB-C cable"
+      ],
+      "Specs": [
+        "Brand: Apple",
+        "Category: Accessories",
+        "Details: 25W · 1m USB-C cable",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "charging-cube",
+      "Sku": "charging-cube",
+      "Name": "Anker 3-in-1 Cube",
+      "Brand": "Anker",
+      "Category": "accessories",
+      "Spec": "Phone, watch and earbuds",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 99
+        }
+      ],
+      "Icon": "plug",
+      "Tint": 1,
+      "Rating": "4.5",
+      "Reviews": 101,
+      "Type": "Power",
+      "Stock": null,
+      "Description": "Phone, watch and earbuds.",
+      "OverviewTitle": "About this device",
+      "About": "Phone, watch and earbuds. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Phone, watch and earbuds"
+      ],
+      "Specs": [
+        "Brand: Anker",
+        "Category: Accessories",
+        "Details: Phone, watch and earbuds",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "samsung-45w",
+      "Sku": "samsung-45w",
+      "Name": "Samsung 45W Charger",
+      "Brand": "Samsung",
+      "Category": "accessories",
+      "Spec": "Super Fast Charging 2.0",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 39
+        }
+      ],
+      "Icon": "plug",
+      "Tint": 2,
+      "Rating": "4.6",
+      "Reviews": 237,
+      "Type": "Power",
+      "Stock": null,
+      "Description": "Super Fast Charging 2.0.",
+      "OverviewTitle": "About this device",
+      "About": "Super Fast Charging 2.0. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Super Fast Charging 2.0"
+      ],
+      "Specs": [
+        "Brand: Samsung",
+        "Category: Accessories",
+        "Details: Super Fast Charging 2.0",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "usbc-cable",
+      "Sku": "usbc-cable",
+      "Name": "Belkin USB-C Cable",
+      "Brand": "Belkin",
+      "Category": "accessories",
+      "Spec": "240W · 2m · Braided black",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 25
+        }
+      ],
+      "Icon": "plug",
+      "Tint": 3,
+      "Rating": "4.7",
+      "Reviews": 200,
+      "Type": "Cable",
+      "Stock": null,
+      "Description": "240W · 2m · Braided black.",
+      "OverviewTitle": "About this device",
+      "About": "240W · 2m · Braided black. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "240W",
+        "2m",
+        "Braided black"
+      ],
+      "Specs": [
+        "Brand: Belkin",
+        "Category: Accessories",
+        "Details: 240W · 2m · Braided black",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "tb-dock",
+      "Sku": "tb-dock",
+      "Name": "Dell Thunderbolt Dock",
+      "Brand": "Dell",
+      "Category": "accessories",
+      "Spec": "Dual 4K · 130W · 8 ports",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 299
+        }
+      ],
+      "Icon": "laptop",
+      "Tint": 1,
+      "Rating": "4.5",
+      "Reviews": 89,
+      "Type": "Hub",
+      "Stock": null,
+      "Description": "Dual 4K · 130W · 8 ports.",
+      "OverviewTitle": "About this device",
+      "About": "Dual 4K · 130W · 8 ports. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "Dual 4K",
+        "130W",
+        "8 ports"
+      ],
+      "Specs": [
+        "Brand: Dell",
+        "Category: Accessories",
+        "Details: Dual 4K · 130W · 8 ports",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    },
+    {
+      "Key": "hero13",
+      "Sku": "gopro-hero13",
+      "Name": "GoPro HERO13",
+      "Brand": "GoPro",
+      "Category": "accessories",
+      "Spec": "5.3K · Waterproof · HyperSmooth",
+      "Tiers": [
+        {
+          "MinQty": 1,
+          "Unit": 399
+        }
+      ],
+      "Icon": "camera",
+      "Tint": 3,
+      "Rating": "4.7",
+      "Reviews": 52,
+      "Type": "Camera",
+      "Stock": null,
+      "Description": "5.3K · Waterproof · HyperSmooth.",
+      "OverviewTitle": "About this device",
+      "About": "5.3K · Waterproof · HyperSmooth. Backed by the manufacturer warranty and our 30-day return policy.",
+      "Highlights": [
+        "5.3K",
+        "Waterproof",
+        "HyperSmooth"
+      ],
+      "Specs": [
+        "Brand: GoPro",
+        "Category: Accessories",
+        "Details: 5.3K · Waterproof · HyperSmooth",
+        "Warranty: Manufacturer warranty"
+      ],
+      "Delivery": [],
+      "Warranty": "Manufacturer warranty",
+      "Colors": [],
+      "Options": []
+    }
+  ]
+}

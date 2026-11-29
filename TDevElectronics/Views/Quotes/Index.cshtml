@@ -1,0 +1,25 @@
+@using TDevElectronics.Models.Entities
+@using System.Security.Claims
+@using TDevElectronics.Models.Enums
+@model IReadOnlyList<Quote>
+@{
+    ViewData["Title"] = "My Quotes";
+    ViewBag.Page = "quotes";
+    var fullName = User.FindFirst(ClaimTypes.Name)?.Value ?? "";
+    var initials = string.Concat(fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(s => char.ToUpperInvariant(s[0])));
+    var company = Model.Select(q => q.Company).FirstOrDefault() ?? "";
+    var open = Model.Count(q => q.Status is QuoteStatus.Pending or QuoteStatus.UnderReview);
+    var ready = Model.Where(q => q.Status == QuoteStatus.Quoted).ToList();
+    var accepted = Model.Count(q => q.Status == QuoteStatus.Accepted && q.CreatedAt >= DateTime.UtcNow.AddDays(-30));
+    var feature = ready.FirstOrDefault();
+    var tax = feature == null ? 0m : Math.Round(feature.Items.Sum(i => i.LineTotal) * 0.10m, 2);
+}
+@* Giống template (quotes.html), dữ liệu là báo giá thật của chính khách này. Xóa bản lưu cục bộ cũ để app.js không thêm dòng trùng. *@
+<script>try { localStorage.removeItem('tdev-qrows'); localStorage.removeItem('tdev-qdet'); } catch (e) { }</script>
+<section class="pg " id="quotes"><p class="cr m">Home &nbsp;/&nbsp; My account / My quotes</p><div class="hx"><div><h1>Big plans, clearer pricing.</h1><p class="m">Track requests, review your proposals and equip your team with confidence.</p></div><a class="bt" asp-controller="Quotes" asp-action="Rfq">Request a new quote <svg class="i "><use href="#i-plus"/></svg></a></div><div class="lay3">
+<aside class="cd side"><span class="av">@initials</span><h3>@fullName</h3><p class="m">@company</p><hr><a class="" href="account.html" data-view="overview">Overview</a><a class="" href="account.html" data-view="orders">Orders</a><a class="" href="account.html" data-view="wishlist">Wishlist</a><a class="on" asp-controller="Quotes" asp-action="Index">My Quotes</a><a class="" href="account.html" data-view="profile">Profile &amp; addresses</a><a class="" href="login.html">Sign out</a></aside><div><div class="g3 stt"><div class="cd"><small class="m">Open requests</small><h2>@open</h2><small class="gr">Your specialist is on it</small></div><div class="cd"><small class="m">Ready to review</small><h2>@ready.Count</h2><small class="gr">@(ready.Count > 0 ? "Review and accept to order" : "Nothing waiting for you")</small></div><div class="cd"><small class="m">Accepted this month</small><h2>@accepted</h2><small class="gr">Thanks for choosing TDev</small></div></div><div class="tabs"><a class="on">All quotes</a><a class="">Under review</a><a class="">Quoted</a><a class="">Accepted</a><a class="">Archived</a></div><div class="tw"><table><tr><th>Quote</th><th>Company</th><th>Project</th><th>Before tax</th><th>Status</th><th>Action</th></tr>@for (var i = 0; i < Model.Count; i++){var q = Model[i];<tr class="@(i == 0 ? "hl" : "")"><td><b>@q.Code</b></td><td>@q.Company</td><td>@q.ProjectName</td><td>@Fmt.Money(q.AmountBeforeTax)</td><td><span class="tg @q.Status.TagClass()">@q.Status.DisplayName()</span></td><td><a asp-action="Detail" asp-route-id="@q.Code">@(q.Status == QuoteStatus.Quoted ? "Review" : q.Status == QuoteStatus.Expired ? "Renew" : "View")</a></td></tr>}@if (Model.Count == 0){<tr><td colspan="6" class="m">You have no quote requests yet.</td></tr>}</table></div><div class="pgn"><span class="m">Showing @Model.Count of @Model.Count quotes</span><div><a>‹</a><a class="on">1</a><a>›</a></div></div>
+@if (feature != null)
+{
+<div class="biz sm col"><h3>Your @feature.ProjectName quote is ready</h3><p class="m">@feature.Code · @feature.Company · Issued @feature.CreatedAt.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture) &nbsp; <span class="tg b">Quoted</span></p><div class="tw"><table><tr><th>Requested product</th><th>Quantity</th><th>Quoted unit price</th><th>Line total</th></tr>@foreach (var it in feature.Items){<tr class="hl"><td><b>@it.ProductName</b></td><td>@it.Quantity</td><td>@Fmt.Money(it.QuotedUnitPrice)</td><td>@Fmt.Money(it.LineTotal)</td></tr>}</table></div><p class="sl"><span class="m">Subtotal</span><b>@Fmt.Money(feature.Items.Sum(i => i.LineTotal))</b></p><p class="sl"><span class="m">Tax (10%)</span><b>@Fmt.Money(tax)</b></p><p class="sl"><b>Total · Free shipping</b><b class="tot">@Fmt.Money(feature.Items.Sum(i => i.LineTotal) + tax)</b></p><div><a class="bt" asp-controller="Checkout" asp-action="Index">Accept &amp; checkout <svg class="i "><use href="#i-arrow"/></svg></a> <a class="bo" data-print="1">Download PDF</a> <a class="bo" href="support.html">Ask a question</a></div></div>
+}
+<div class="cd"><h3>Keep every request moving</h3><p class="m">Under review: we’re checking your requirements. Quoted: ready for your approval. Accepted: converted to an order. Expired: request updated pricing.</p></div></div></div></section>

@@ -1,0 +1,19 @@
+@model TDevElectronics.ViewComponents.ProductSourceModel
+@* Nguồn thẻ sản phẩm cho app.js (như template tiêm #pc-src vào mọi trang) + cầu nối dữ liệu từ CSDL *@
+<div id="pc-src" hidden>
+    @foreach (var p in Model.Products)
+    {
+        <partial name="_ProductCard" model="p" />
+    }
+</div>
+<script>
+(function () {
+    try {
+        var d = @Html.Raw(Model.BridgeJson);
+        var set = function (k, v) { localStorage.setItem('tdev-' + k, JSON.stringify(v)); };
+        set('cprods', d.cprods); set('pov', d.pov); set('catov', d.catov); set('ccats', d.ccats); set('cdel', d.cdel);
+        localStorage.removeItem('tdev-pdel');
+        window.TDEV_KEYS = d.keys;
+    } catch (e) { }
+})();
+</script>

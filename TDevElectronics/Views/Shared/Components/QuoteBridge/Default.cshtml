@@ -1,0 +1,11 @@
+@model string
+@* Báo giá từ CSDL -> localStorage (chạy trước app.js). Xem QuoteBridgeViewComponent. *@
+<script>
+(function () {
+    try {
+        var d = @Html.Raw(Model);
+        var set = function (k, v) { try { localStorage.setItem('tdev-' + k, JSON.stringify(v)); } catch (e) { } };
+        set('aq', d.aq); set('qov', d.qov); set('qdel', d.qdel); set('qdet', d.qdet); set('qrows', []); set('qc', d.qc);
+    } catch (e) { }
+})();
+</script>

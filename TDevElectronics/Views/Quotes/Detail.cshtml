@@ -1,0 +1,33 @@
+@using TDevElectronics.Models.Entities
+@using TDevElectronics.Models.Enums
+@model Quote
+@{
+    ViewData["Title"] = "Quote " + Model.Code;
+    ViewBag.Page = "quote-detail";
+    var sub = Model.Items.Sum(i => i.LineTotal);
+    if (sub == 0) { sub = Model.AmountBeforeTax; }
+    var tax = Math.Round(sub * 0.10m, 2);
+}
+<section class="pg" id="quote-detail">
+<p class="cr m"><a href="/">Home</a> &nbsp;/&nbsp; <a asp-action="Index">My quotes</a> &nbsp;/&nbsp; @Model.Code</p>
+@if (TempData["Success"] != null) { <div class="cd" style="border-left:4px solid #10b981;margin-bottom:16px">@TempData["Success"]</div> }
+<h1>Quote @Model.Code <span class="tg @Model.Status.TagClass()">@Model.Status.DisplayName()</span></h1>
+<p class="m">@Model.Company · @Model.ProjectName · Issued @Model.CreatedAt.ToString("dd MMM yyyy")</p>
+<div class="cd">
+    @if (Model.Status is QuoteStatus.Pending or QuoteStatus.UnderReview) { <p class="m">We are checking your requirements and will send a tailored quote within one business day.</p> }
+    @if (Model.Items.Count > 0)
+    {
+        <div class="tw"><table>
+            <tr><th>Requested product</th><th>Quantity</th><th>Unit price</th><th>Line total</th></tr>
+            @foreach (var i in Model.Items) { <tr><td><b>@i.ProductName</b></td><td>@i.Quantity</td><td>@Fmt.Money(i.QuotedUnitPrice)</td><td>@Fmt.Money(i.LineTotal)</td></tr> }
+        </table></div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Notes)) { <p>@Model.Notes</p> }
+    <p class="sl"><span class="m">Subtotal</span><b>@Fmt.Money(sub)</b></p>
+    <p class="sl"><span class="m">Tax (10%)</span><b>@Fmt.Money(tax)</b></p>
+    <p class="sl"><b>Total</b><b class="tot">@Fmt.Money(sub + tax)</b></p>
+    @if (Model.Status == QuoteStatus.Quoted) { <a class="bt" asp-controller="Checkout" asp-action="Index">Accept &amp; checkout</a> }
+    @if (Model.Status == QuoteStatus.Expired) { <a class="bt" asp-action="Rfq">Request a new quote</a> }
+</div>
+<p><a class="bo" asp-action="Index">Back to my quotes</a></p>
+</section>

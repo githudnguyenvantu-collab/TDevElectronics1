@@ -1,0 +1,50 @@
+@using TDevElectronics.Services
+@model OrderPage
+@{
+    ViewData["Title"] = "Orders";
+    ViewBag.Page = "adm-ord";
+    int C(string k) => Model.Counts.TryGetValue(k, out var n) ? n : 0;
+    string Cls(string s) => s switch { "Pending" => "a", "Delivered" => "", "Cancelled" => "n", _ => "b" };
+}
+@* Giống template (a-ord.html): 7 tab + tìm kiếm + lọc trạng thái chạy ngay trong trang; View mở hộp thoại đơn hàng. *@
+<div class="ab" data-crud="ord">
+    <h1>Every order, a great experience.</h1>
+    <p class="m">@C("all") orders · Track payment, fulfillment and delivery.</p>
+
+    <div class="tabs">
+        <a class="on" data-s="all">All orders (@C("all"))</a>
+        <a data-s="Pending">Pending (@C("Pending"))</a>
+        <a data-s="Processing">Processing (@C("Processing"))</a>
+        <a data-s="Shipped">Shipped (@C("Shipped"))</a>
+        <a data-s="Delivered">Delivered (@C("Delivered"))</a>
+        <a data-s="req">Cancel requests (@C("CancelRequests"))</a>
+        <a data-s="Cancelled">Cancelled (@C("Cancelled"))</a>
+    </div>
+
+    <div class="tl">
+        <div class="sf"><svg class="i"><use href="#i-search" /></svg><input placeholder="Search order ID or customer" /></div>
+        <div class="sel" data-sel="1"><span data-sl>All statuses</span> <svg class="i"><use href="#i-down" /></svg></div>
+        <span class="gap"></span>
+        <a class="bo" data-adm-exp="pdf">Export PDF <svg class="i"><use href="#i-dl" /></svg></a>
+        <a class="bo" data-adm-exp="xlsx">Export Excel <svg class="i"><use href="#i-dl" /></svg></a>
+        <a class="bt" data-adm-newtoast="1">Create Order <svg class="i"><use href="#i-plus" /></svg></a>
+    </div>
+
+    <div class="tw"><table>
+        <tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Action</th></tr>
+        @foreach (var v in Model.Items)
+        {
+            var o = v.Order;
+            var canCancel = v.Status != "Cancelled" && v.Status != "Delivered";
+            <tr data-id="@o.Id" data-st="@v.Status" data-rq="@(v.HasPendingCancel ? "1" : "0")" data-view="@Url.Action("Quick", new { id = o.Id })" data-del="@Url.Action("Delete", new { id = o.Id })" data-cancel="@Url.Action("Cancel", new { id = o.Id })" data-cancan="@(canCancel ? "1" : "0")">
+                <td><b>@o.Id</b></td>
+                <td>@o.Customer@(string.IsNullOrEmpty(o.Company) ? "" : " · " + o.Company)</td>
+                <td>@Fmt.Date(o.Date)</td>
+                <td>@Fmt.Money(o.Total)</td>
+                <td><span class="tg @Cls(v.Status)">@v.Status</span>@if (v.HasPendingCancel) { <text> </text><span class="tg a">Cancel requested</span> }</td>
+                <td class="act">@("View")@if (canCancel) { <span class="rm" data-adm-cx="@o.Id">Cancel</span> }<span class="rm" data-adm-del="@o.Id">Delete</span></td>
+            </tr>
+        }
+    </table></div>
+    <div class="pgn"><span class="m">Showing @Model.Items.Count of @Model.Total orders</span><div style="display:none"></div></div>
+</div>

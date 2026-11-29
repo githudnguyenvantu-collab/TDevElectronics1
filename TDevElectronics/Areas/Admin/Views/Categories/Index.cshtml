@@ -1,0 +1,31 @@
+@model IReadOnlyList<CategoryRow>
+@{
+    ViewData["Title"] = "Categories";
+    ViewBag.Page = "adm-cat";
+}
+@* Giống template (a-cat.html). Thêm/Sửa/Xóa mở hộp thoại .mdl (admin-crud.js). *@
+<div class="ab" data-crud="cat">
+    <h1>A place for every kind of tech.</h1>
+    <p class="m">@Model.Count categories · @Model.Sum(c => c.ProductCount) products · Keep discovery simple and friendly.</p>
+    <div class="tl">
+        <div class="sf"><svg class="i"><use href="#i-search" /></svg><input placeholder="Search categories" /></div>
+        <div class="sel" data-sel="1"><span data-sl>All statuses</span> <svg class="i"><use href="#i-down" /></svg></div>
+        <span class="gap"></span>
+        <a class="bo" data-adm-exp="pdf">Export PDF <svg class="i"><use href="#i-dl" /></svg></a>
+        <a class="bo" data-adm-exp="xlsx">Export Excel <svg class="i"><use href="#i-dl" /></svg></a>
+        <a class="bt" data-adm-new="@Url.Action("Create")">Add Category <svg class="i"><use href="#i-plus" /></svg></a>
+    </div>
+    <div class="tw"><table>
+        <tr><th>Category</th><th>URL slug</th><th>Products</th><th>Display order</th><th>Status</th><th>Action</th></tr>
+        @foreach (var c in Model)
+        {
+            <tr data-id="@c.Id" data-st="@(c.IsActive ? "Active" : "Hidden")" data-count="@c.ProductCount" data-edit="@Url.Action("Edit", new { id = c.Id })" data-del="@Url.Action("Delete", new { id = c.Id })" data-name="@c.Name">
+                <td><b>@c.Name</b></td>
+                <td>@c.Slug</td><td>@c.ProductCount</td><td>@c.DisplayOrder</td>
+                <td><span class="tg@(c.IsActive ? "" : " n")">@(c.IsActive ? "Active" : "Hidden")</span></td>
+                <td class="act">Edit<span class="rm">Delete</span></td>
+            </tr>
+        }
+    </table></div>
+    <div class="pgn"><span class="m">Showing @Model.Count of @Model.Count categories</span><div style="display:none"></div></div>
+</div>

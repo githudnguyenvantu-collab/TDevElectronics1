@@ -1,0 +1,40 @@
+@model AccountViewModel
+@{
+    ViewData["Title"] = "My account";
+    ViewBag.Page = "account";
+}
+
+@* Chuyển từ template 10-account.html. Bảng và bộ lọc do app.js dựng ở trình duyệt (giai đoạn 1). *@
+<section class="pg " id="account"><p class="cr m">Home &nbsp;/&nbsp; My account</p><h1>Hey @Model.FirstName, welcome back.</h1><p class="m">Your tech, orders and team purchases. All in one happy place.</p><div class="lay3">
+<aside class="cd side"><span class="av">@Model.Initials</span><h3>@Model.FullName</h3><p class="m">@Model.Company</p><hr><a class="on" href="/Account" data-view="overview">Overview</a><a class="" href="/Account" data-view="orders">Orders</a><a class="" href="/Account" data-view="wishlist">Wishlist</a><a class="" href="/Quotes">My Quotes</a><a class="" href="/Account" data-view="profile">Profile &amp; addresses</a><a class="" href="/Account/Login">Sign out</a></aside><div><div class="cd hx" data-v="overview profile"><div><h3>@Model.Company</h3><p class="m">@Model.FullName@(string.IsNullOrWhiteSpace(Model.JobTitle) ? "" : " · " + Model.JobTitle)<br>@Model.Email</p></div><div><span class="tg">Customer</span> <a class="bo" href="/Account" data-view="profile">Edit profile</a></div></div>
+<div class="g3 stt" data-v="overview"><div class="cd"><span class="si"><svg class="i"><use href="#i-box"/></svg></span><small class="m">Orders placed</small><h2>@Model.OrderCount</h2><small class="gr">@(Model.Orders.Count == 0 ? "No orders yet. Your first one will show up here." : "Your latest order is " + Model.Orders[0].Status.ToLowerInvariant())</small></div><div class="cd"><span class="si"><svg class="i"><use href="#i-heart"/></svg></span><small class="m">Saved favorites</small><h2 data-wl-count>0</h2><small class="gr">Ready when you are</small></div><div class="cd"><span class="si"><svg class="i"><use href="#i-file"/></svg></span><small class="m">Open quotes</small><h2>@Model.OpenQuotes</h2><small class="gr">@(Model.QuotesReady == 0 ? "No quotes waiting for you" : Model.QuotesReady + " quote" + (Model.QuotesReady == 1 ? "" : "s") + " ready to review")</small></div></div>
+<h2 data-v="overview orders">Your recent orders</h2><div class="tw" data-v="overview orders"><table><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr>
+@if (Model.Orders.Count == 0)
+{
+<tr><td colspan="6" class="m">You haven’t placed any orders yet. <a href="/Shop">Start shopping</a></td></tr>
+}
+@for (var i = 0; i < Model.Orders.Count; i++)
+{
+    var o = Model.Orders[i];
+<tr class="@(i == 0 ? "hl" : "")"><td><b>@o.Order.Id</b></td><td>@Fmt.Date(o.Order.Date)</td><td>@(o.Order.Items + (o.Order.Items == 1 ? " item" : " items"))</td><td>@Fmt.Money(o.Order.Total)</td><td><span class="tg @(o.Status == "Pending" ? "a" : o.Status == "Delivered" ? "" : o.Status == "Cancelled" ? "n" : "b")">@o.Status</span></td><td><a href="/Account/Orders">View</a></td></tr>
+}
+</table></div>
+<h2 data-v="orders">Payment history</h2><div class="tw" data-v="orders"><table id="txt"><tr><th>Transaction</th><th>Order</th><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr>
+@if (Model.Payments.Count == 0)
+{
+<tr><td colspan="6" class="m">No payments yet.</td></tr>
+}
+@foreach (var p in Model.Payments)
+{
+<tr><td><b>@p.TxnCode</b></td><td>@p.OrderCode</td><td>@Fmt.Date(p.Date)</td><td>@p.Method</td><td>@Fmt.Money(p.Amount)</td><td><span class="tg @(p.Status == "Paid" ? "" : "a")">@p.Status</span></td></tr>
+}
+</table></div><h2 data-v="overview wishlist">Saved for a little later</h2><div class="g3" data-v="overview wishlist"><div class="pc" data-k="phone"><a class="ph phone" href="/Shop"><svg class="i hr"><use href="#i-heart"/></svg></a><small class="br">SAMSUNG</small><b>Galaxy S25</b><p class="sp">256GB · 5G · Icy blue<br><span class="st">★</span> 4.8 (174)</p><h3 class="pr">$799.00</h3><span class="tg">In stock</span><a class="bx" href="/Shop">Add to Cart</a></div><div class="pc" data-k="airpods"><a class="ph airpods" href="/Shop"><svg class="i hr"><use href="#i-heart"/></svg></a><small class="br">APPLE</small><b>AirPods Pro 2</b><p class="sp">USB-C · Active noise cancellation<br><span class="st">★</span> 4.9 (318)</p><h3 class="pr">$199.00</h3><span class="tg">In stock</span><a class="bx" href="/Shop">Add to Cart</a></div><div class="pc" data-k="printer"><a class="ph printer" href="/Shop"><svg class="i hr"><use href="#i-heart"/></svg></a><small class="br">HP</small><b>HP LaserJet Pro M404dn</b><p class="sp">Mono laser · 38 ppm · Duplex · Ethernet<br><span class="st">★</span> 4.9 (63)</p><h3 class="pr">$249.00</h3><span class="tg">In stock</span><a class="bx" href="/Shop">Add to Cart</a></div></div><div data-v="profile" id="acc-prof"><h2>Profile &amp; addresses</h2><div class="cd"><h3>Contact details</h3><p class="m" data-p="who">@Model.FullName@(string.IsNullOrWhiteSpace(Model.Company) ? "" : " · " + Model.Company)<br>@Model.Email@if (!string.IsNullOrWhiteSpace(Model.Phone)) { <text><br>@Model.Phone</text> }</p></div>
+<div class="cd" style="margin-top:16px" id="acc-addr" data-saved="@Model.AddressJson"><h3>Delivery address</h3><p class="m">Save your details once and checkout fills them in for you, so you don’t have to type them every time.</p>
+<p class="m" id="acc-addr-sum" data-notr hidden></p>
+<div class="g2s"><label class="fld"><small>Full name *</small><input id="ad-n" autocomplete="name" value="@Model.FullName"><span class="fe"></span></label><label class="fld"><small>Company (optional)</small><input id="ad-co" autocomplete="organization" value="@Model.Company"></label><label class="fld"><small>Email *</small><input id="ad-e" type="email" autocomplete="email" value="@Model.Email"><span class="fe"></span></label><label class="fld"><small>Phone *</small><input id="ad-ph" type="tel" placeholder="0912 345 678" autocomplete="tel" value="@Model.Phone"><span class="fe"></span></label></div>
+<div id="addr" class="addr"></div><p class="er" id="acc-addr-er" hidden></p><button class="bt" type="button" data-acc-saveaddr>Save address</button></div></div>
+<div class="mint" data-v="overview orders wishlist profile"><h3>Need an invoice or a hand?</h3><p class="m">Our support team is here Monday–Friday, 9am–6pm. Your account specialist is Jamie Lee.</p><a class="bo" href="/Home/Support">Contact support <svg class="i "><use href="#i-chat"/></svg></a></div></div></div></section>
+
+@section Scripts {
+    <script src="~/js/account.js" asp-append-version="true"></script>
+}

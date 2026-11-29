@@ -1,0 +1,20 @@
+@model UserEditViewModel
+@{
+    ViewData["Title"] = "Edit user";
+    ViewBag.Page = "adm-usr";
+}
+<div class="ab">
+    <h1>Edit account</h1>
+    <p class="m">Email cannot be changed. You cannot demote or deactivate yourself, and at least one active admin is always kept.</p>
+    <form class="form box tpl" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="err"></div>
+        @if (!ViewData.ModelState.IsValid) { foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors)) { <span class="err">@e.ErrorMessage</span> } }
+        <label class="fld"><small>Email</small><input type="text" value="@Model.Email" disabled /></label>
+        <label class="fld"><small>Full name</small><input type="text" id="FullName" name="FullName" value="@Model.FullName" maxlength="100" /></label>
+        <div class="g2s">
+            <label class="fld"><small>Role</small><select id="Role" name="Role"><option value="Customer" selected="@(Model.Role == "Customer")">Customer</option><option value="Admin" selected="@(Model.Role == "Admin")">Admin</option></select></label>
+            <label class="fld"><small>Status</small><select id="IsActive" name="IsActive"><option value="true" selected="@Model.IsActive">Active</option><option value="false" selected="@(!Model.IsActive)">Inactive</option></select></label>
+        </div>
+        <div class="acts"><button class="bt" type="submit">Save changes</button><a class="bo" asp-action="Index">Cancel</a></div>
+    </form>
+</div>

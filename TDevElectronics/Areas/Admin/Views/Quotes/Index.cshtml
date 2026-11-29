@@ -1,0 +1,16 @@
+@using TDevElectronics.Models.Entities
+@using TDevElectronics.Models.Enums
+@model IReadOnlyList<Quote>
+@{
+    ViewData["Title"] = "Quote Requests";
+    ViewBag.Page = "a-quo";
+    var now = DateTime.UtcNow;
+    var month = Model.Count(q => q.CreatedAt.Year == now.Year && q.CreatedAt.Month == now.Month);
+    var waiting = Model.Count(q => q.Status is QuoteStatus.Pending or QuoteStatus.UnderReview);
+}
+@* Giao diện giống hệt template (17-a-quo.html). Dữ liệu thật lấy từ CSDL: QuoteBridge nạp báo giá cho app.js (bảng, bộ lọc, cửa sổ xem/sửa)
+   và admin-quotes-settings.js gửi thay đổi về /Admin/Quotes/Sync. Nút Export gọi server (Excel, PDF); không dùng data-exp để app.js không xuất file cục bộ. *@
+@await Component.InvokeAsync("QuoteBridge")
+<div class="ab"><h1>Turn big plans into better proposals.</h1><p class="m">@month requests this month · @waiting awaiting review · Average response: 4 hours</p><div class="tabs"><a class="on" data-s="all">All requests</a><a class="" data-s="Under review">Under review</a><a class="" data-s="Quoted">Quoted</a><a class="" data-s="Accepted">Accepted</a><a class="" data-s="Archived">Archived</a></div><div class="tl"><div class="sf"><svg class="i "><use href="#i-search"/></svg><input placeholder="Search quote ID or company"></div><div class="sel" data-sel="1"><span data-sl>All statuses</span> <svg class="i "><use href="#i-down"/></svg></div><span class="gap"></span><a class="bo" href="@Url.Action("Export", new { format = "pdf" })" data-qexp="pdf">Export PDF <svg class="i "><use href="#i-dl"/></svg></a><a class="bo" href="@Url.Action("Export", new { format = "xlsx" })" data-qexp="xlsx">Export Excel <svg class="i "><use href="#i-dl"/></svg></a><a class="bt">Create Quote <svg class="i "><use href="#i-plus"/></svg></a></div><div class="tw"><table><tr><th>Quote</th><th>Company</th><th>Project</th><th>Before tax</th><th>Status</th><th>Action</th></tr>@for (var i = 0; i < Model.Count; i++){var q = Model[i]; var sn = q.Status.DisplayName();<tr class="@(i == 0 ? "hl" : "")" data-id="@q.Code" data-st="@sn"><td><b>@q.Code</b></td><td>@q.Company</td><td>@q.ProjectName</td><td>@Fmt.Money(q.AmountBeforeTax)</td><td><span class="tg @q.Status.TagClass()">@sn</span></td><td class="act">@(q.Status == QuoteStatus.Quoted ? "Review" : "View")</td></tr>}</table></div><div class="pgn"><span class="m">Showing @(Model.Count == 0 ? 0 : 1)–@Model.Count of @Model.Count requests</span><div><a>‹</a><a class="on">1</a><a>›</a></div></div></div>
+
+@section Scripts { <script src="~/js/admin-quotes-settings.js" asp-append-version="true"></script> }

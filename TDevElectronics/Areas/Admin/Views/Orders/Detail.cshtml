@@ -1,0 +1,121 @@
+@using TDevElectronics.Models.Enums
+@model Order
+@{
+    ViewData["Title"] = "Order " + Model.Code;
+    ViewBag.Page = "adm-ord";
+    var pending = Model.CancelRequests.FirstOrDefault(c => c.Status == CancelRequestStatus.Pending);
+    var open = Model.Status is not (OrderStatus.Delivered or OrderStatus.Cancelled);
+    var cancelled = Model.Status == OrderStatus.Cancelled;
+    string Cls(OrderStatus s) => s switch { OrderStatus.Pending => "a", OrderStatus.Delivered => "", OrderStatus.Cancelled => "n", _ => "b" };
+    var flow = new[] { OrderStatus.Pending, OrderStatus.Processing, OrderStatus.Shipped, OrderStatus.Delivered };
+    var idx = Array.IndexOf(flow, Model.Status);
+    var history = Model.CancelRequests.OrderByDescending(c => c.CreatedAt).ToList();
+    var qty = Model.Items.Sum(i => i.Quantity);
+}
+@section Styles { <link rel="stylesheet" href="~/css/admin-orders.css" asp-append-version="true" /> }
+
+@* Chi tiết một đơn: tiến trình, khách + địa chỉ, cập nhật trạng thái, yêu cầu hủy, dòng hàng, tổng tiền. Mọi thao tác POST có chống giả mạo (form asp-action). *@
+<div class="ab">
+    <h1 class="ord-code">Order @Model.Code <span class="tg @Cls(Model.Status)">@Model.Status</span></h1>
+    <p class="m">Placed @Fmt.DateTime(Model.CreatedAt) · @Model.Payment.DisplayName() (@Model.PaymentStatus) · @qty @(qty == 1 ? "item" : "items")</p>
+
+    <ol class="ord-steps @(cancelled ? "cx" : "")" aria-label="Order progress">
+        @for (var i = 0; i < flow.Length; i++)
+        {
+            var state = cancelled ? (i == 0 ? "done" : "") : i < idx ? "done" : i == idx ? "now" : "";
+            <li class="@state">@flow[i]</li>
+        }
+    </ol>
+    @if (cancelled) { <p class="m" style="text-align:center">This order was cancelled.</p> }
+
+    @if (pending != null)
+    {
+        <div class="box warn">
+            <h3>Customer requested cancellation</h3>
+            <p class="rq"><b>Reason:</b> @pending.Reason</p>
+            <p class="m rq">Requested @Fmt.DateTime(pending.CreatedAt)</p>
+            <div class="acts">
+                <form asp-action="ApproveCancel" asp-route-id="@Model.Code" method="post"><button class="bt" type="submit" data-confirm="Approve the cancellation of @Model.Code? Stock will be restored.">Approve cancellation</button></form>
+                <button type="button" class="bo dg" data-toggle="#rejectbox">Reject…</button>
+            </div>
+            <form id="rejectbox" class="reasonbox" asp-action="RejectCancel" asp-route-id="@Model.Code" method="post">
+                <div class="fld"><label>Reason for rejection (the customer will see it, at least 5 characters)</label><textarea name="reason" required minlength="5" maxlength="500"></textarea></div>
+                <button class="bt" type="submit">Reject request</button>
+            </form>
+        </div>
+    }
+
+    <div class="row2">
+        <div class="box">
+            <h3>Customer</h3>
+            <dl class="ord-info">
+                <dt>Name</dt><dd><b>@Model.CustomerName</b></dd>
+                @if (!string.IsNullOrEmpty(Model.Company)) { <dt>Company</dt><dd>@Model.Company</dd> }
+                <dt>Email</dt><dd>@Model.CustomerEmail</dd>
+                <dt>Phone</dt><dd>@(string.IsNullOrEmpty(Model.Phone) ? "—" : Model.Phone)</dd>
+                <dt>Ship to</dt><dd>@Model.ShippingAddress</dd>
+                <dt>Payment</dt><dd>@Model.Payment.DisplayName() · @Model.PaymentStatus</dd>
+            </dl>
+        </div>
+        <div class="box">
+            <h3>Update status</h3>
+            @if (open)
+            {
+                <form asp-action="UpdateStatus" asp-route-id="@Model.Code" method="post" class="acts">
+                    <div class="fld"><select name="status" aria-label="Order status">
+                        @foreach (var s in flow) { <option value="@s" selected="@(s == Model.Status)">@s</option> }
+                    </select></div>
+                    <button class="bt" type="submit">Update</button>
+                </form>
+                <p style="margin-top:12px"><button type="button" class="bo dg" data-toggle="#cancelbox">Cancel order…</button></p>
+                <form id="cancelbox" class="reasonbox" asp-action="Cancel" asp-route-id="@Model.Code" method="post">
+                    <div class="fld"><label>Cancellation reason (at least 5 characters)</label><textarea name="reason" required minlength="5" maxlength="500"></textarea></div>
+                    <button class="bt dg" type="submit" data-confirm="Cancel order @Model.Code? Stock will be restored.">Confirm cancellation</button>
+                </form>
+            }
+            else if (cancelled)
+            {
+                <p>Cancelled by <b>@(Model.CancelledBy == "Customer" ? "customer" : "admin")</b>@(Model.CancelledAt != null ? " · " + Fmt.DateTime(Model.CancelledAt.Value) : "")<br />Reason: @Model.CancelReason</p>
+                @if (Model.NeedsRefund) { <p><span class="tg a">Refund pending</span> This order was paid in advance.</p> }
+            }
+            else { <p class="m">This order has been delivered and can no longer be changed.</p> }
+        </div>
+    </div>
+
+    @if (history.Count > 0)
+    {
+        <div class="box">
+            <h3>Cancellation history</h3>
+            <ul class="ord-hist">
+                @foreach (var c in history)
+                {
+                    var cs = c.Status switch { CancelRequestStatus.Approved => "ok", CancelRequestStatus.Direct => "ok", CancelRequestStatus.Rejected => "no", _ => "wait" };
+                    var who = c.Status == CancelRequestStatus.Direct || c.RequesterRole == "admin" ? "Admin" : "Customer";
+                    <li class="@cs">
+                        <b>@who · @c.Status</b> — @c.Reason
+                        <small>@Fmt.DateTime(c.CreatedAt)@(c.ResolvedAt != null ? " → " + Fmt.DateTime(c.ResolvedAt.Value) : "")</small>
+                        @if (!string.IsNullOrEmpty(c.RejectReason)) { <small>Rejected because: @c.RejectReason</small> }
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="tw"><table>
+        <tr><th>Product</th><th>SKU</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>
+        @foreach (var i in Model.Items)
+        { <tr><td><b>@i.ProductName</b></td><td>@i.Sku</td><td>@i.Quantity</td><td>@Fmt.Money(i.UnitPrice)</td><td>@Fmt.Money(i.LineTotal)</td></tr> }
+    </table></div>
+
+    <div class="box ord-tot">
+        <p class="sl"><span class="m">Subtotal</span> <b>@Fmt.Money(Model.Subtotal)</b></p>
+        <p class="sl"><span class="m">Shipping</span> <b>@(Model.Shipping == 0 ? "Free" : Fmt.Money(Model.Shipping))</b></p>
+        <p class="sl"><span class="m">Tax (@Model.VatRate.ToString("0.##")%)</span> <b>@Fmt.Money(Model.Tax)</b></p>
+        @if (Model.Fee > 0) { <p class="sl"><span class="m">Payment fee</span> <b>@Fmt.Money(Model.Fee)</b></p> }
+        <hr />
+        <p class="sl"><b>Total</b> <b class="tot">@Fmt.Money(Model.Total)</b></p>
+    </div>
+    <p><a class="ord-back" asp-action="Index">← Back to orders</a></p>
+</div>
+
+@section Scripts { <script src="~/js/admin-orders.js" asp-append-version="true"></script> }

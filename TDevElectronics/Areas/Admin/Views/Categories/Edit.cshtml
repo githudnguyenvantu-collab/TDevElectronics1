@@ -1,0 +1,7 @@
+@model CategoryFormViewModel
+@{
+    ViewData["Title"] = "Edit category";
+    ViewBag.Page = "adm-cat";
+}
+<div class="ab"><h1>Edit @Model.Name</h1><partial name="_CategoryFields" model="Model" /></div>
+@section Scripts { <script src="~/js/admin-catalog.js" asp-append-version="true"></script> }

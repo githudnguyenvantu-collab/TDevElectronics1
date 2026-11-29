@@ -1,0 +1,26 @@
+@using System.Globalization
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewBag.Page = "adm-dash";
+    var first = (User.Identity?.Name ?? "Admin").Split(' ', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? "Admin";
+    string Pct(decimal now, decimal prev) => prev <= 0 ? (now > 0 ? "New this month" : "No change") : (now >= prev ? "↑ " : "↓ ") + Math.Abs(Math.Round((now - prev) / prev * 100m, 1)).ToString("0.#", CultureInfo.InvariantCulture) + "% vs. last month";
+    string Diff(int now, int prev) => now >= prev ? "↑ " + (now - prev) + " vs. last month" : "↓ " + (prev - now) + " vs. last month";
+    var max = Math.Max(1m, Math.Max(Model.RetailDaily.DefaultIfEmpty(0).Max(), Model.BusinessDaily.DefaultIfEmpty(0).Max()));
+    string Line(IReadOnlyList<decimal> v) => "M" + string.Join(" L", v.Select((x, i) => FormattableString.Invariant($"{i * 600m / Math.Max(1, v.Count - 1):0} {190m - x / max * 170m:0.#}")));
+    var total = Model.RetailRevenue + Model.BusinessRevenue;
+    var share = total <= 0 ? 0m : Math.Round(Model.BusinessRevenue / total * 100m, 1);
+    var today = DateTime.Now.ToString("dddd, MMMM d, yyyy", CultureInfo.GetCultureInfo("en-US"));
+}
+<div class="ab"><h1>Hello, @first.</h1><p class="m">@today · Here’s how TDev is doing.</p><div class="g4"><div class="cd"><small class="m">Revenue this month</small><h2>@Fmt.Money(Model.MonthRevenue)</h2><small class="gr">@Pct(Model.MonthRevenue, Model.PrevMonthRevenue)</small></div><div class="cd"><small class="m">Orders</small><h2>@Model.MonthOrders</h2><small class="gr">@Diff(Model.MonthOrders, Model.PrevMonthOrders)</small></div><div class="cd"><small class="m">Quote requests</small><h2>@Model.NewQuotes</h2><small class="gr">@Model.NewQuotes awaiting your response</small></div><div class="cd"><small class="m">Business customers</small><h2>@Model.CustomerCount</h2><small class="gr">↑ @Model.NewCustomersMonth new this month</small></div></div><div class="lay2"><div class="cd"><h3>Revenue overview</h3><p class="m"><small>USD · Last 8 days &nbsp; <span class="tg b">Retail</span> <span class="tg">Business</span></small></p><svg viewBox="0 0 600 220" class="chart" role="img" aria-label="Revenue overview, last 8 days"><g style="stroke:var(--bd)"><path d="M0 20h600M0 75h600M0 130h600M0 185h600"/></g><path d="@Line(Model.RetailDaily)" fill="none" stroke="#3B5BFF" stroke-width="3"/><path d="@Line(Model.BusinessDaily)" fill="none" stroke="#0B7A64" stroke-width="3"/></svg><small class="m">Retail @Fmt.Money(Model.RetailRevenue) · Business @Fmt.Money(Model.BusinessRevenue) · Updated just now</small></div><div class="cd"><h3>Needs a little attention</h3><p class="at"><span class="nb">@Model.NewQuotes</span><span><b>Quote requests</b><br><small class="m">Waiting for a response</small></span></p><p class="at"><span class="nb">@Model.PendingOrders</span><span><b>Orders to dispatch</b><br><small class="m">Pending, waiting to be processed</small></span></p><p class="at"><span class="nb">@Model.LowStockProducts</span><span><b>Low-stock devices</b><br><small class="m">Reorder before they’re gone</small></span></p><a class="bo wd" asp-controller="Orders" asp-action="Index">Open task queue</a></div></div><h2>Recent orders</h2><div class="tw"><table><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Action</th></tr>
+@{ var firstRow = true; }
+@foreach (var o in Model.RecentOrders)
+{
+<tr class="@(firstRow ? "hl" : null)"><td><b>@o.Id</b></td><td>@o.Customer@(string.IsNullOrEmpty(o.Company) ? "" : " · " + o.Company)</td><td>@Fmt.Date(o.Date)</td><td>@Fmt.Money(o.Total)</td><td><span class="tg @(o.Status == "Pending" ? "a" : o.Status == "Delivered" ? "" : o.Status == "Cancelled" ? "r" : "b")">@o.Status</span></td><td><a asp-controller="Orders" asp-action="Detail" asp-route-id="@o.Id">View</a></td></tr>
+    firstRow = false;
+}
+@if (Model.RecentOrders.Count == 0) { <tr><td colspan="6" class="m">No orders yet.</td></tr> }
+</table></div><div class="g2"><div class="cd"><h3>Top-performing devices</h3>
+@foreach (var t in Model.TopProducts) { <p class="sl"><span class="m">@t.Name</span><b>@t.Units sold</b></p> }
+@if (Model.TopProducts.Count == 0) { <p class="m">No sales yet.</p> }
+</div><div class="mint"><h3>Business buying is growing</h3><h2>@share.ToString("0.#", CultureInfo.InvariantCulture)%</h2><p class="m">Of revenue comes from team purchases. Quote requests are answered from the Quote Requests page.</p><a class="bo" asp-controller="Quotes" asp-action="Index">Explore quote requests</a></div></div></div>

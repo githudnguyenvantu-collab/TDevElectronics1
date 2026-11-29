@@ -1,0 +1,63 @@
+@using System.Security.Claims
+@using System.Text.Json
+@using Microsoft.AspNetCore.Antiforgery
+@using TDevElectronics.Services
+@inject IAuthService Auth
+@inject IAntiforgery Xsrf
+@{
+    // Server dùng Cookie Auth, còn app.js (từ template) tự đọc phiên từ localStorage "tdev-sess".
+    // Nếu hai bên lệch nhau, app.js chuyển /Account -> /Account/Login còn server lại chuyển /Account/Login -> /Account,
+    // trang nháy liên tục. Partial này ghi phiên của server vào localStorage trước khi app.js chạy.
+    // Ảnh đại diện lấy từ CSDL (cột User.AvatarJson) nên đồng bộ giữa các thiết bị.
+    var authed = User.Identity?.IsAuthenticated == true;
+    var role = (User.FindFirst(ClaimTypes.Role)?.Value ?? "").ToLowerInvariant();
+    string? avatar = null, address = null, company = null, phone = null;
+    if (authed && int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out var uid))
+    {
+        var prof = await Auth.GetProfileAsync(uid);
+        avatar = prof?.AvatarJson; address = prof?.AddressJson; company = prof?.Company; phone = prof?.Phone;
+    }
+    var json = authed && (role == "customer" || role == "admin")
+        ? JsonSerializer.Serialize(new
+        {
+            email = User.FindFirst(ClaimTypes.Email)?.Value ?? "",
+            name = User.FindFirst(ClaimTypes.Name)?.Value ?? "",
+            role,
+            avatar,
+            company = company ?? "",
+            phone = phone ?? "",
+            address = role == "customer" ? address : null
+        })
+        : "null";
+    var csrf = Xsrf.GetAndStoreTokens(Context).RequestToken ?? "";
+}
+<script>
+window.TDEV_CSRF = @Html.Raw(JsonSerializer.Serialize(csrf));
+(function () {
+    try {
+        var u = @Html.Raw(json);
+        var o = null;
+        try { o = JSON.parse(localStorage.getItem('tdev-sess')); } catch (e) { }
+        var rm = function (k) { localStorage.removeItem('tdev-' + k); };
+        // Đơn, giao dịch, mã đơn "giả" của bản template từng nằm trong trình duyệt: đơn thật nằm ở CSDL nên luôn xóa,
+        // để tài khoản mới không thấy dữ liệu mua hàng của người khác.
+        ['orows', 'trows', 'on', 'oc'].forEach(rm);
+        var switched = o && o.email && (!u || o.email !== u.email);   // đổi tài khoản hoặc đăng xuất
+        if (switched) ['wl', 'shipaddr', 'shipto', 'pay'].forEach(rm);
+        if (u) {
+            var same = o && o.email === u.email;
+            u.name = (same && o.name) || u.name;
+            u.company = u.company || (same && o.company) || (u.role === 'admin' ? 'TDev' : '');
+            var addr = u.address; delete u.address;
+            if (u.role === 'customer') {
+                // địa chỉ giao hàng đã lưu trong hồ sơ -> thanh toán tự điền (không phải nhập lại)
+                if (addr) { try { localStorage.setItem('tdev-shipaddr', addr); } catch (e) { } }
+                else if (!same) { ['shipaddr', 'shipto'].forEach(rm); }
+            }
+            localStorage.setItem('tdev-sess', JSON.stringify(u));
+        } else {
+            localStorage.removeItem('tdev-sess');
+        }
+    } catch (e) { }
+})();
+</script>

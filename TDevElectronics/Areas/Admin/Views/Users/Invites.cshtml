@@ -1,0 +1,59 @@
+@model InviteListViewModel
+@{
+    ViewData["Title"] = "Admin invite codes";
+    ViewBag.Page = "adm-usr";
+}
+<div class="ab">
+    <h1>Admin invite codes</h1>
+    <p class="m">One-time codes in the format XXXX-XXXX-XXXX-XXXX-XXXX. Only a SHA-256 hash and the last 4 characters are stored.</p>
+
+    @if (Model.NewCode != null)
+    {
+        <div class="box ok">
+            <h3 class="okmsg">New invite code created</h3>
+            <p>Copy it now: <b>the code is shown only once</b> and cannot be viewed again after you leave this page:</p>
+            <p><code class="codebox" id="newcode">@Model.NewCode</code></p>
+            <div class="acts">
+                <button type="button" class="bt" data-copy="#newcode">Copy code</button>
+                <button type="button" class="bo" data-copy-text="@Model.NewCodeLink">Copy sign-up link</button>
+            </div>
+        </div>
+    }
+
+    <div class="box">
+        <h3>Create invite code</h3>
+        <form asp-action="CreateInvite" method="post" class="tl">
+            <input type="email" name="email" placeholder="Assigned email (optional)" class="in" />
+            <select name="hours" class="in">
+                <option value="24">Expires in 24 hours</option><option value="48" selected>48 hours</option><option value="168">7 days</option><option value="720">30 days</option>
+            </select>
+            <button class="bt" type="submit">Create invite</button>
+        </form>
+    </div>
+
+    <div class="tw"><table>
+        <tr><th>Code</th><th>Email</th><th>Created by</th><th>Expires</th><th>Status</th><th>Action</th></tr>
+        @foreach (var r in Model.Items)
+        {
+            <tr>
+                <td><code>••••-••••-••••-••••-@r.Code.LastFour</code></td>
+                <td>@(r.Code.Email ?? "Anyone with the code")</td>
+                <td>@(r.CreatedByName ?? "—")</td>
+                <td>@Fmt.DateTime(r.Code.ExpiresAt)</td>
+                <td><span class="tg @(r.Status == "Active" ? "" : r.Status == "Used" ? "b" : "a")">@r.Status</span></td>
+                <td class="acts">
+                    @if (r.Status == "Active")
+                    {
+                        <form asp-action="RevokeInvite" asp-route-id="@r.Code.Id" method="post"><button class="bo sm dg" type="submit" data-confirm="Revoke this code? The recipient will no longer be able to use it.">Revoke</button></form>
+                    }
+                    else
+                    {
+                        <form asp-action="RemoveInvite" asp-route-id="@r.Code.Id" method="post"><button class="bo sm" type="submit">Remove</button></form>
+                    }
+                </td>
+            </tr>
+        }
+        @if (!Model.Items.Any()) { <tr><td colspan="6" class="m">No invite codes yet.</td></tr> }
+    </table></div>
+    <p><a asp-action="Index">← Back to users</a></p>
+</div>

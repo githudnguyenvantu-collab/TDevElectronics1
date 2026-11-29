@@ -1,0 +1,20 @@
+@model TDevElectronics.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+    ViewBag.Page = "login";
+
+    // Lỗi dựng ở server nhưng hiển thị y hệt template: .fld.bad + .fe cho từng ô, .er.fm cho lỗi chung
+    string Bad(string f) => ViewData.ModelState.TryGetValue(f, out var s) && s.Errors.Count > 0 ? "bad" : "";
+    string Err(string f) => ViewData.ModelState.TryGetValue(f, out var s) && s.Errors.Count > 0 ? s.Errors[0].ErrorMessage : "";
+    var summary = ViewData.ModelState.TryGetValue("", out var sm) ? string.Join(" ", sm.Errors.Select(x => x.ErrorMessage)) : "";
+    // Lần mở trang (GET) controller không truyền model nên Model có thể null
+    var m = Model ?? new TDevElectronics.Models.ViewModels.LoginViewModel();
+    var remember = Context.Request.Method == "POST" ? m.RememberMe : true;   // template: Remember me tick sẵn
+}
+
+<section class="pg " id="login"><div class="wrap au"><div class="dkp"><span class="pill w">YOUR WORLD, CONNECTED</span><h1>One account. Endless possibilities.</h1><p>Save your favorites, track every delivery and make business buying feel simple.</p><div class="ph hero hh"></div><ul class="cl w"><li><svg class="i "><use href="#i-check" /></svg>Your orders, always in reach</li><li><svg class="i "><use href="#i-check" /></svg>Favorites worth coming back to</li><li><svg class="i "><use href="#i-check" /></svg>Bulk quotes for your growing team</li></ul><small>Trusted by 12,000+ shoppers and 186 business teams.</small></div><div class="af auth-form" data-portal="customer"><nav class="rs" aria-label="Choose account type"><a asp-controller="Account" asp-action="Login" class="on"><svg class="i"><use href="#i-user" /></svg><span><b>Customer</b><small>Shop &amp; request quotes</small></span></a><a asp-area="Admin" asp-controller="Auth" asp-action="Login" class="adm "><svg class="i"><use href="#i-shield" /></svg><span><b>Admin</b><small>Manage the store</small></span></a></nav><div class="mt"><a asp-controller="Account" asp-action="Login" class="on">Sign in</a><a asp-controller="Account" asp-action="Register" class="">Create account</a></div><h1>Good to see you again.</h1><p class="m">Sign in for your next great tech moment.</p><a class="bo wd" data-google>Continue with Google</a><p class="or">or use your email</p>
+<form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post" novalidate>
+@Html.AntiForgeryToken()
+<label class="fld @Bad("Email")"><small>Email address</small><input data-f="email" type="email" name="Email" autocomplete="username" value="@m.Email"><span class="fe">@Err("Email")</span></label><label class="fld @Bad("Password")"><small>Password</small><span class="pwr"><input data-f="pw" type="password" name="Password" autocomplete="current-password" value=""><button type="button" class="eye" data-eye aria-label="Show password">Show</button></span><span class="fe">@Err("Password")</span></label><div class="hx"><label class="ck"><input type="checkbox" name="RememberMe" value="true" checked="@remember">Remember me</label><a class="pc2" asp-controller="Home" asp-action="Support">Forgot password?</a></div><p class="er fm" hidden="@(summary.Length == 0 ? "hidden" : null)" role="alert">@summary</p><button class="bt wd" type="submit">Sign In <svg class="i"><use href="#i-arrow" /></svg></button>
+</form>
+<p class="m sw4">New to TDev? <a class="pc2" asp-controller="Account" asp-action="Register">Create an account</a></p></div></div></section>

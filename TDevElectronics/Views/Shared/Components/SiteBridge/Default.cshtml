@@ -1,0 +1,20 @@
+@model string
+@* Cài đặt website từ CSDL -> localStorage (chạy trước app.js). Xem SiteBridgeViewComponent. *@
+<script>
+(function () {
+    try {
+        var d = @Html.Raw(Model);
+        var key = function (k) { return 'tdev-' + k; };
+        var set = function (k, v) { try { localStorage.setItem(key(k), JSON.stringify(v)); } catch (e) { } };
+        var del = function (k) { try { localStorage.removeItem(key(k)); } catch (e) { } };
+        var cur = {};
+        try { cur = JSON.parse(localStorage.getItem(key('cfg'))) || {}; } catch (e) { }
+        for (var f in d.cfg) cur[f] = d.cfg[f];            // trường của website theo CSDL, trường riêng của admin (giao diện, thông báo) giữ nguyên
+        set('cfg', cur);
+        set('fx', d.fx);
+        if (d.homeprods) set('homeprods', d.homeprods); else del('homeprods');
+        set('chatbot', d.chatbot);
+        if (d.withHero) { if (d.hero) set('hero', d.hero); else del('hero'); }
+    } catch (e) { }
+})();
+</script>

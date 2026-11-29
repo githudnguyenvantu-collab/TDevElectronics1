@@ -1,0 +1,25 @@
+@* Phân trang dùng chung, giữ nguyên các tham số lọc/tìm kiếm đang có. Model: (int Current, int Total) *@
+@model (int Current, int Total)
+@functions {
+    string Href(int page)
+    {
+        var q = Context.Request.Query.Where(kv => kv.Key != "page")
+            .SelectMany(kv => kv.Value.Select(v => $"{Uri.EscapeDataString(kv.Key)}={Uri.EscapeDataString(v ?? "")}"));
+        return "?" + string.Join("&", q.Append("page=" + page));
+    }
+}
+    <div class="pgn">
+        <span class="m">@(ViewData["PgnText"] as string ?? $"Page {Model.Current} of {Model.Total}")</span>
+        <div>
+            @if (Model.Current > 1) { <a href="@Href(Model.Current - 1)">‹</a> }
+            @for (var i = 1; i <= Model.Total; i++)
+            {
+                if (i == 1 || i == Model.Total || Math.Abs(i - Model.Current) <= 2)
+                {
+                    <a class="@(i == Model.Current ? "on" : "")" href="@Href(i)">@i</a>
+                }
+                else if (Math.Abs(i - Model.Current) == 3) { <a>…</a> }
+            }
+            @if (Model.Current < Model.Total) { <a href="@Href(Model.Current + 1)">›</a> }
+        </div>
+    </div>
